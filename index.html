@@ -81,6 +81,53 @@ main { max-width: 1100px; margin: 0 auto; position: relative; }
 .kingc.got { box-shadow: 0 0 0 2px var(--gold), 0 0 30px -2px var(--gold); animation: kingpulse 2.4s ease-in-out infinite; }
 .kingc.locked { opacity: .8; }
 @keyframes kingpulse { 50% { box-shadow: 0 0 0 2px var(--gold), 0 0 44px 2px var(--gold); } }
+.tab.xtab { display: none; }
+#t-home { order: 0; } #t-daily { order: 1; } #t-guide { order: 2; } #t-ach { order: 3; }
+.home-daily { display: flex; align-items: center; gap: 14px; width: 100%; text-align: start; cursor: pointer; border: 0; color: var(--accent-ink); background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 70%, var(--gold))); border-radius: 22px; padding: 18px; box-shadow: var(--shadow); }
+.home-daily svg { width: 38px; height: 38px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.home-daily b { display: block; font-size: 1.1rem; }
+.home-daily span { font-size: .85rem; opacity: .85; }
+.hstats { display: flex; gap: 8px; margin: 12px 0 4px; flex-wrap: wrap; }
+.hstat { flex: 1 1 0; min-width: 0; text-align: center; font-size: .82rem; font-weight: 600; color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 8px 6px; }
+.hlabel { margin: 18px 4px 8px; font-weight: 700; color: var(--muted); font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; }
+.hcards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding-bottom: 8px; }
+.hcard { text-align: start; cursor: pointer; display: flex; flex-direction: column; gap: 6px; min-width: 0; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 14px; box-shadow: var(--shadow); transition: transform .15s, border-color .15s; }
+.hcard:active { transform: scale(.97); }
+.hcard:focus-visible, .home-daily:focus-visible, .backbtn:focus-visible, .startbtn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.hcard .hi { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); }
+.hcard .hi svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.hcard b { font-size: 1rem; }
+.hcard .hd { font-size: .8rem; color: var(--muted); line-height: 1.4; }
+.hcard .hb { margin-top: auto; padding-top: 4px; font-size: .78rem; font-weight: 700; color: var(--gold); }
+.backbar { margin: 0 0 12px; }
+.backbtn { cursor: pointer; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; font-weight: 600; font-size: .85rem; box-shadow: var(--shadow); }
+.setttl { margin: 0 0 14px; font-family: var(--font-display); font-size: 1.3rem; }
+.setlbl { margin: 18px 0 8px; font-weight: 700; font-size: .85rem; color: var(--muted); letter-spacing: .04em; }
+.startbtn { width: 100%; margin-top: 20px; padding: 15px; font-size: 1.1rem; }
+.ring { position: relative; width: 150px; height: 150px; margin: 4px auto 6px; }
+.ring svg { width: 100%; height: 100%; transform: rotate(-90deg); overflow: visible; }
+.ring circle { fill: none; stroke-width: 9; }
+.ring .rbg { stroke: var(--line); }
+.ring .rfg { stroke: var(--accent); stroke-linecap: round; stroke-dashoffset: var(--off); animation: ringin 1s cubic-bezier(.2,.8,.2,1); }
+.ring.gold .rfg { stroke: var(--gold); filter: drop-shadow(0 0 6px var(--gold)); }
+@keyframes ringin { from { stroke-dashoffset: 339.3; } }
+.rmid { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; direction: ltr; }
+.rmid b { font-family: var(--font-display); font-size: 2rem; line-height: 1.1; }
+.rmid span { font-size: .85rem; color: var(--muted); }
+.rmsg { margin: 6px 0 12px; font-weight: 700; font-size: 1.05rem; }
+.rpills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0 0 8px; }
+.rpill { background: var(--surface2); border: 1px solid var(--line); border-radius: 14px; padding: 10px 4px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.rpill b { font-size: 1.05rem; direction: ltr; }
+.rpill span { font-size: .75rem; color: var(--muted); }
+.rbadges { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 8px; }
+.rbadge { background: var(--accent-soft); border: 1px solid var(--gold); border-radius: 999px; padding: 5px 12px; font-size: .85rem; font-weight: 600; animation: pop .5s both; }
+.qin { animation: qin .3s ease-out; }
+@keyframes qin { from { opacity: 0; transform: translateY(12px); } }
+.fb.good { animation: pop .35s ease-out; }
+.fb.bad { animation: shake .4s ease-out; }
+@keyframes pop { 0% { transform: scale(.9); opacity: .4; } 60% { transform: scale(1.06); } 100% { transform: none; opacity: 1; } }
+@keyframes shake { 20% { transform: translateX(-6px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(3px); } }
+@media (prefers-reduced-motion: reduce) { .qin, .fb.good, .fb.bad, .rbadge, .ring .rfg, .achtoast { animation: none !important; } }
 .achgrp { margin-top: 12px; }
 .achgrp > summary { cursor: pointer; font-weight: 700; padding: 10px 12px; border-radius: 12px; background: var(--surface2); border: 1px solid var(--line); list-style: none; }
 .achgrp > summary::-webkit-details-marker { display: none; }
@@ -136,7 +183,7 @@ h1 { font-family: var(--font-display); font-weight: 800; letter-spacing: -.01em;
 .sub { color: var(--muted); margin: 6px 0 18px; font-size: .95rem; }
 button { font: inherit; }
 .langbtn { flex: none; cursor: pointer; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; font-weight: 600; font-size: .85rem; box-shadow: var(--shadow); }
-.tabs { position: fixed; z-index: 20; display: grid; grid-template-columns: repeat(6, 1fr); gap: 1px;
+.tabs { position: fixed; z-index: 20; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
   inset-inline: 0; margin-inline: auto; width: min(calc(100% - 24px), 520px);
   bottom: calc(10px + env(safe-area-inset-bottom, 0px));
   background: color-mix(in srgb, var(--surface) 92%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
@@ -315,15 +362,20 @@ body.mapfs .tabs { display: none; }
   </div>
 
   <nav class="tabs" role="tablist">
-    <button class="tab" role="tab" id="t-guide" data-p="guide" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9S14.6 18.4 12 21c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z"/></svg><span data-i18n="navGuide"></span></button>
+    <button class="tab" role="tab" id="t-home" data-p="home" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg><span data-i18n="navHome"></span></button>
+    <button class="tab" role="tab" id="t-guide" data-p="guide" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9S14.6 18.4 12 21c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z"/></svg><span data-i18n="navGuide"></span></button>
     <button class="tab" role="tab" id="t-daily" data-p="daily" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16M12 13.2l1.1 2.2 2.4.3-1.8 1.7.5 2.4-2.2-1.2-2.2 1.2.5-2.4-1.8-1.7 2.4-.3z"/></svg><span data-i18n="navDaily"></span></button>
-    <button class="tab" role="tab" id="t-flags" data-p="flags" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4M6 5h11l-2 4 2 4H6"/></svg><span data-i18n="navFlags"></span></button>
-    <button class="tab" role="tab" id="t-caps" data-p="caps" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span data-i18n="navCaps"></span></button>
-    <button class="tab" role="tab" id="t-cmp" data-p="cmp" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M7 20h10M5 7h14M5 7l-2.5 6a3 3 0 0 0 5 0zM19 7l-2.5 6a3 3 0 0 0 5 0z"/></svg><span data-i18n="navCmp"></span></button>
-    <button class="tab" role="tab" id="t-map" data-p="map" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5l6-2.5 6 2.5 6-2.5v13.5l-6 2.5-6-2.5-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/></svg><span data-i18n="navMap"></span></button>
+    <button class="tab xtab" role="tab" id="t-flags" data-p="flags" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4M6 5h11l-2 4 2 4H6"/></svg><span data-i18n="navFlags"></span></button>
+    <button class="tab xtab" role="tab" id="t-caps" data-p="caps" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span data-i18n="navCaps"></span></button>
+    <button class="tab xtab" role="tab" id="t-cmp" data-p="cmp" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M7 20h10M5 7h14M5 7l-2.5 6a3 3 0 0 0 5 0zM19 7l-2.5 6a3 3 0 0 0 5 0z"/></svg><span data-i18n="navCmp"></span></button>
+    <button class="tab xtab" role="tab" id="t-map" data-p="map" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5l6-2.5 6 2.5 6-2.5v13.5l-6 2.5-6-2.5-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/></svg><span data-i18n="navMap"></span></button>
+    <button class="tab" role="tab" id="t-ach" data-p="ach" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20h7M10 17h4"/></svg><span data-i18n="navAch"></span></button>
   </nav>
 
-  <section id="p-guide">
+  <section id="p-home"><div id="home"></div></section>
+  <section id="p-ach" hidden><div id="achbox"></div></section>
+
+  <section id="p-guide" hidden>
     <div class="search">
       <input id="q" type="search" data-i18n-ph="ph" placeholder="ابحث باسم الدولة أو العاصمة، بالعربية أو الإنجليزية" autocomplete="off">
     </div>
@@ -575,6 +627,10 @@ var STR = {
     mmFind: "حدّد الموقع", mmName: "اكتب الاسم", mapRevQ: "ما اسم الدولة المظلّلة على الخريطة؟", mapRevHint: "كبّر الخريطة وحرّكها لتتعرّف على الشكل.", pnQ: "الأسئلة", pnLm: "المعالم", lmQ: "في أي دولة يقع «{lm}»؟",
     bkTitle: "نسخة احتياطية", bkHelp: "انسخ بياناتك (الإنجازات والسجلات والأخطاء) واحفظها في ملاحظاتك، ثم الصقها هنا على أي جهاز لاستعادتها.", bkCopy: "نسخ بياناتي", bkCopied: "تم النسخ. احفظ الرمز في مكان آمن.", bkCopyFail: "تعذّر النسخ تلقائياً. حدّد الرمز أدناه وانسخه يدوياً.",
     bkPh: "الصق رمز النسخة الاحتياطية هنا", bkRestore: "استعادة", bkBad: "رمز غير صالح. لم يتغيّر شيء.", bkDone: "تمت الاستعادة. سيُعاد تشغيل التطبيق…",
+    navHome: "الرئيسية", navAch: "الإنجازات", backHome: "→ الرئيسية", startBtn: "ابدأ", tabCmpT: "المقارنة والجيران", tabMapRev: "أشكال الدول", tabLm: "المعالم",
+    hWelcome: "اختر تحدياً", hdFlags: "خمّن الدولة من علمها", hdCaps: "اكتب عاصمة كل دولة", hdMap: "المس مكان الدولة على الخريطة", hdMapRev: "تعرّف على الدولة من شكلها", hdCmp: "قارن بين الدول واكتب جيرانها", hdLm: "في أي دولة يقع هذا المعلم؟",
+    hdDailyDone: "أكملت تحدي اليوم: {s} / {n}", hdDailyTodo: "تحدٍّ جديد كل يوم · 30 نقطة", hBest: "أفضل نتيجة: {p}%", hNone: "لم تلعب بعد", hStreak: "{n} يوماً متتالياً", hAch: "{a} / {n} إنجاز",
+    rsScore: "النقاط", rsWrong: "الأخطاء", rsTime: "الزمن", rsBadges: "إنجازات جديدة", rsMiss: "راجع أخطائي",
     navCmp: "مقارنة", cmpTopic: "اختر نوع الأسئلة", tpMix: "مزيج", tpArea: "المساحة", tpPop: "السكان", tpYear: "الاستقلال", tpBorder: "الحدود", tpRank: "ترتيب 3 دول",
     qAreaMax: "أي دولة هي الأكبر مساحة؟", qAreaMin: "أي دولة هي الأصغر مساحة؟", qPopMax: "أي دولة هي الأكثر سكاناً؟", qPopMin: "أي دولة هي الأقل سكاناً؟",
     qYearMin: "أي دولة نالت استقلالها أولاً (الأقدم)؟", qYearMax: "أي دولة نالت استقلالها أخيراً (الأحدث)؟", qBorder: "أي من هذه الدول تحدّ {name} براً؟",
@@ -634,6 +690,10 @@ var STR = {
     mmFind: "Find it", mmName: "Name it", mapRevQ: "Which country is highlighted on the map?", mapRevHint: "Zoom and pan the map to recognise the shape.", pnQ: "Questions", pnLm: "Landmarks", lmQ: "In which country is “{lm}”?",
     bkTitle: "Backup", bkHelp: "Copy your data (achievements, records, mistakes), keep it in your notes, then paste it here on any device to restore it.", bkCopy: "Copy my data", bkCopied: "Copied. Keep the code somewhere safe.", bkCopyFail: "Couldn't copy automatically. Select the code below and copy it by hand.",
     bkPh: "Paste your backup code here", bkRestore: "Restore", bkBad: "Invalid code. Nothing was changed.", bkDone: "Restored. The app will restart…",
+    navHome: "Home", navAch: "Badges", backHome: "← Home", startBtn: "Start", tabCmpT: "Compare & neighbours", tabMapRev: "Country shapes", tabLm: "Landmarks",
+    hWelcome: "Pick a challenge", hdFlags: "Guess the country from its flag", hdCaps: "Type each country's capital", hdMap: "Tap the country on the map", hdMapRev: "Recognise a country by its shape", hdCmp: "Compare countries and name neighbours", hdLm: "Which country has this landmark?",
+    hdDailyDone: "You finished today's challenge: {s} / {n}", hdDailyTodo: "A new challenge every day · 30 points", hBest: "Best: {p}%", hNone: "Not played yet", hStreak: "{n}-day streak", hAch: "{a} / {n} badges",
+    rsScore: "Score", rsWrong: "Mistakes", rsTime: "Time", rsBadges: "New badges", rsMiss: "Review my mistakes",
     navCmp: "Compare", cmpTopic: "Choose the question type", tpMix: "Mixed", tpArea: "Area", tpPop: "Population", tpYear: "Independence", tpBorder: "Borders", tpRank: "Rank 3 countries",
     qAreaMax: "Which country has the largest area?", qAreaMin: "Which country has the smallest area?", qPopMax: "Which country has the most people?", qPopMin: "Which country has the fewest people?",
     qYearMin: "Which country became independent first (the oldest)?", qYearMax: "Which country became independent most recently?", qBorder: "Which of these countries shares a land border with {name}?",
@@ -1126,16 +1186,21 @@ function shuffle(a) {
 }
 
 /* ---------- Tabs ---------- */
-var PANELS = ["guide", "daily", "flags", "caps", "cmp", "map"];
-Array.prototype.forEach.call(document.querySelectorAll(".tab"), function (tb) {
-  tb.addEventListener("click", function () {
-    PANELS.forEach(function (p) {
-      document.getElementById("p-" + p).hidden = p !== tb.dataset.p;
-      document.getElementById("t-" + p).setAttribute("aria-selected", p === tb.dataset.p ? "true" : "false");
-    });
-    if (tb.dataset.p === "map") mapSw.show();
-    if (tb.dataset.p === "daily") daily.onShow();
+var PANELS = ["home", "guide", "flags", "caps", "cmp", "map", "daily", "ach"];
+var CHAL = { flags: 1, caps: 1, cmp: 1, map: 1 };
+function showPanel(p) {
+  PANELS.forEach(function (q) {
+    document.getElementById("p-" + q).hidden = q !== p;
+    document.getElementById("t-" + q).setAttribute("aria-selected", (CHAL[p] ? "home" : p) === q ? "true" : "false");
   });
+  if (p === "map") mapSw.show();
+  if (p === "daily") daily.onShow();
+  if (p === "home") renderHome();
+  if (p === "ach") renderAch();
+  window.scrollTo(0, 0);
+}
+Array.prototype.forEach.call(document.querySelectorAll(".tab"), function (tb) {
+  tb.addEventListener("click", function () { showPanel(tb.dataset.p); });
 });
 
 /* ---------- Guide ---------- */
@@ -1364,6 +1429,7 @@ var ACH = (function () {
   });
   LIST.push(["king", "🤴", "ملك الجغرافيا", "أكمل جميع الإنجازات الـ59 الأخرى — لقب لا يناله إلا الأسطورة الحقيقية", "King of Geography", "Complete all the other 59 achievements — a title only a true legend can earn"]);
   GROUP.king = "king";
+  var fresh = [];
   var data = { done: {}, played: {} }, runN = 0;
   try { var r = JSON.parse(localStorage.getItem("ach-v1")); if (r && r.done) data = { done: r.done, played: r.played || {} }; } catch (e) {}
   function save() { try { localStorage.setItem("ach-v1", JSON.stringify(data)); } catch (e) {} }
@@ -1381,7 +1447,7 @@ var ACH = (function () {
   }
   function unlock(id) {
     if (!id || data.done[id]) return;
-    data.done[id] = todayKey(); save();
+    data.done[id] = todayKey(); save(); fresh.push(id);
     var a = info(id); if (a) { var big = id.indexOf("leg-") === 0 || id === "king"; toast(a, big); SFX.play("record"); if (big) setTimeout(function () { SFX.play("record"); }, 450); if (id === "king") setTimeout(function () { SFX.play("record"); }, 900); }
     if (id !== "king" && LIST.every(function (x) { return x[0] === "king" || data.done[x[0]]; })) unlock("king");
   }
@@ -1437,7 +1503,7 @@ var ACH = (function () {
     });
     return box;
   }
-  return { quizDone: quizDone, daily: daily, run: run, render: render };
+  return { take: function () { var f = fresh; fresh = []; return f.filter(function (i) { return i !== "king" || true; }).map(function (i) { var a = info(i); return a ? { e: a[1], ar: a[2], en: a[4] } : null; }).filter(Boolean); }, quizDone: quizDone, daily: daily, run: run, render: render, count: function () { return { a: Object.keys(data.done).filter(function (k) { return info(k); }).length, n: LIST.length }; } };
 })();
 function hintLetter(text) {
   var s = String(text || "").trim();
@@ -1445,6 +1511,31 @@ function hintLetter(text) {
   return s.charAt(0).toUpperCase();
 }
 
+function countUp(node, to, ms, suffix) {
+  if (!window.requestAnimationFrame || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) { node.textContent = to + suffix; return; }
+  var t0 = null;
+  (function step(ts) { if (t0 === null) t0 = ts; var k = Math.min(1, (ts - t0) / ms); node.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))) + suffix; if (k < 1) requestAnimationFrame(step); })(performance.now ? performance.now() : 0);
+}
+function resultHead(card, score, answered, elapsed, wrongN, fresh) {
+  var ratio = answered ? score / answered : 0, pct = Math.round(ratio * 100), C = 2 * Math.PI * 54;
+  card.appendChild(el("p", "setlbl", t("done")));
+  var ring = el("div", "ring" + (ratio === 1 && answered ? " gold" : ""));
+  ring.innerHTML = '<svg viewBox="0 0 120 120" aria-hidden="true"><circle class="rbg" cx="60" cy="60" r="54"/><circle class="rfg" cx="60" cy="60" r="54" style="stroke-dasharray:' + C.toFixed(1) + ';--off:' + (C * (1 - ratio)).toFixed(1) + '"/></svg>';
+  var mid = el("div", "rmid"), pc = el("b", "", "0%"); mid.appendChild(pc); mid.appendChild(el("span", "", fmtScore(score) + " / " + answered));
+  ring.appendChild(mid); card.appendChild(ring); countUp(pc, pct, 900, "%");
+  card.appendChild(el("p", "rmsg", ratio === 1 && answered ? t("perfect") : ratio >= 0.8 ? t("great") : ratio >= 0.5 ? t("good") : t("low")));
+  var pills = el("div", "rpills");
+  [[t("rsScore"), fmtScore(score)], [t("rsWrong"), String(wrongN)], [t("rsTime"), fmtTime(elapsed, true)]].forEach(function (x) {
+    var pl = el("div", "rpill"); pl.appendChild(el("b", "", x[1])); pl.appendChild(el("span", "", x[0])); pills.appendChild(pl);
+  });
+  card.appendChild(pills);
+  if (fresh && fresh.length) {
+    card.appendChild(el("p", "misshead", t("rsBadges")));
+    var bw = el("div", "rbadges");
+    fresh.forEach(function (a) { bw.appendChild(el("span", "rbadge", a.e + " " + (lang === "ar" ? a.ar : a.en))); });
+    card.appendChild(bw);
+  }
+}
 function makeQuiz(root, cfg) {
   var S = { mode: "setup", g: "all", N: 0, qs: [], i: 0, score: 0, missed: [], cur: { done: false }, duel: false, names: ["", ""], p: 0, res: [] };
   function pname(i) { return (S.names[i] || "").trim() || t("player", { n: i + 1 }); }
@@ -1461,6 +1552,7 @@ function makeQuiz(root, cfg) {
   function renderSetup() {
     root.textContent = "";
     var card = el("div", "qcard");
+    if (cfg.titleKey) card.appendChild(el("h2", "setttl", t(cfg.titleKey)));
     var modeRow = el("div", "chips"); modeRow.style.justifyContent = "center"; modeRow.style.marginBottom = "14px";
     [[false, t("solo")], [true, t("duel")]].forEach(function (m) {
       var mb = el("button", "chip", m[1]); mb.type = "button";
@@ -1481,8 +1573,8 @@ function makeQuiz(root, cfg) {
       card.appendChild(el("p", "alt", t("duelRule")));
     }
     if (S.g === "miss" && !poolFor().length) S.g = "all";
-    card.appendChild(el("p", "qtext", t("whichCont")));
-    var grow = el("div", "chips"); grow.style.justifyContent = "center"; grow.style.marginBottom = "14px";
+    card.appendChild(el("p", "setlbl", t("whichCont")));
+    var grow = el("div", "chips"); grow.style.justifyContent = "center";
     [["all", t("all")], ["F", CONT.F[lang]], ["A", CONT.A[lang]], ["E", CONT.E[lang]], ["N", CONT.N[lang]], ["S", CONT.S[lang]], ["O", CONT.O[lang]]].concat(missCount() ? [["miss", t("missChip", { n: missCount() })]] : []).forEach(function (x) {
       var gb = el("button", "chip", x[1]); gb.type = "button";
       gb.setAttribute("aria-pressed", S.g === x[0] ? "true" : "false");
@@ -1492,16 +1584,18 @@ function makeQuiz(root, cfg) {
     card.appendChild(grow);
     var gpool = poolFor();
     if (S.g === "miss") card.appendChild(el("p", "lbnote", t("missInfo")));
-    card.appendChild(el("p", "qtext", t("howMany")));
-    var opts = el("div", "opts");
+    card.appendChild(el("p", "setlbl", t("howMany")));
+    var opts = el("div", "chips"); opts.style.justifyContent = "center";
     var sizes = [10, 20, gpool.length].filter(function (n, i, a) { return n <= gpool.length && a.indexOf(n) === i; });
+    if (sizes.length && sizes.indexOf(S.pick) < 0) S.pick = sizes[0];
     sizes.forEach(function (n, idx) {
-      var b = el("button", "opt", n === gpool.length ? t("allN", { n: n }) : nCount(n));
-      b.type = "button";
-      b.addEventListener("click", function () { start(n); });
+      var b = el("button", "chip", n === gpool.length ? t("allN", { n: n }) : nCount(n));
+      b.type = "button"; b.setAttribute("aria-pressed", S.pick === n ? "true" : "false");
+      b.addEventListener("click", function () { S.pick = n; renderSetup(); });
       opts.appendChild(b);
     });
     card.appendChild(opts);
+    if (sizes.length) { var go = el("button", "btn startbtn", t("startBtn")); go.type = "button"; go.addEventListener("click", function () { start(S.pick); }); card.appendChild(go); }
     var recLines = [];
     sizes.forEach(function (n, idx) {
       var r = recGet(recKey(n));
@@ -1530,7 +1624,7 @@ function makeQuiz(root, cfg) {
   function start(n) {
     S.N = n; S.qs = shuffle(poolFor().slice()).slice(0, n);
     S.i = 0; S.score = 0; S.missed = []; S.cur = { done: false }; S.mode = "q";
-    S.t0 = Date.now(); S.endAt = null; S.rec = null; S.fx = false; S.ach = false; S.p = 0; S.res = []; startTick();
+    S.t0 = Date.now(); S.endAt = null; S.rec = null; S.fx = false; S.ach = false; S.fresh = []; S.p = 0; S.res = []; startTick();
     renderQ();
   }
 
@@ -1550,6 +1644,7 @@ function makeQuiz(root, cfg) {
     root.appendChild(bar);
 
     var card = el("div", "qcard");
+    if (S.shownQ !== d) { S.shownQ = d; card.classList.add("qin"); }
     cfg.prompt(card, d);
     if (cfg.map) { mapQuestion(card, d); root.appendChild(card); return; }
     var input = el("input", "ans");
@@ -1703,7 +1798,7 @@ function makeQuiz(root, cfg) {
     if (cfg.map) cfg.map.setFull(false);
     if (S.endAt == null) { S.endAt = Date.now(); stopTick(); }
     S.elapsed = S.endAt - S.t0;
-    if (Math.min(S.i, S.N) === S.N && !S.ach && !S.duel) { S.ach = true; ACH.quizDone({ key: cfg.key, g: S.g, N: S.N, full: S.N === poolFor().length, score: S.score, elapsed: S.elapsed }); }
+    if (Math.min(S.i, S.N) === S.N && !S.ach && !S.duel) { S.ach = true; ACH.quizDone({ key: cfg.key, g: S.g, N: S.N, full: S.N === poolFor().length, score: S.score, elapsed: S.elapsed }); S.fresh = ACH.take(); }
     if (S.duel) {
       if (!S.res[S.p]) S.res[S.p] = { score: S.score, time: S.elapsed };
       if (S.p === 0) { S.mode = "handoff"; renderHandoff(); } else { S.mode = "duelend"; renderDuelEnd(); }
@@ -1711,11 +1806,7 @@ function makeQuiz(root, cfg) {
     }
     var answered = Math.min(S.i, S.N);
     var card = el("div", "qcard");
-    card.appendChild(el("p", "qtext", t("done")));
-    card.appendChild(el("div", "score", fmtScore(S.score) + " / " + answered));
-    var ratio = answered ? S.score / answered : 0;
-    card.appendChild(el("p", "", ratio === 1 && answered ? t("perfect") : ratio >= 0.8 ? t("great") : ratio >= 0.5 ? t("good") : t("low")));
-    card.appendChild(el("p", "", t("time") + ": " + fmtTime(S.elapsed, true)));
+    resultHead(card, S.score, answered, S.elapsed, S.missed.length, S.fresh);
     if (answered === S.N && S.g !== "miss") {
       if (!S.rec) {
         var rk = recKey(S.N), prev = recGet(rk), kind = "none";
@@ -1735,6 +1826,13 @@ function makeQuiz(root, cfg) {
     var again = el("button", "btn", t("again")); again.type = "button";
     again.addEventListener("click", function () { S.mode = "setup"; renderSetup(); });
     var wrap = el("div", "row"); wrap.appendChild(again);
+    if (S.missed.length) {
+      var rv = el("button", "btn ghost", t("rsMiss")); rv.type = "button";
+      rv.addEventListener("click", function () { S.g = "miss"; var n = Math.min(10, poolFor().length); if (n) start(n); else { S.g = "all"; renderSetup(); } });
+      wrap.appendChild(rv);
+    }
+    var hm = el("button", "btn ghost", t("navHome")); hm.type = "button"; hm.addEventListener("click", function () { showPanel("home"); });
+    wrap.appendChild(hm);
     card.appendChild(wrap);
     if (S.missed.length) {
       card.appendChild(el("p", "misshead", t("mistakes") + " (" + S.missed.length + ")"));
@@ -1757,7 +1855,7 @@ function makeQuiz(root, cfg) {
 }
 
 var quizFlags = makeQuiz(document.getElementById("quiz-flags"), {
-  key: "flags", kind: "c", pool: DATA,
+  key: "flags", titleKey: "tabFlags", kind: "c", pool: DATA,
   prompt: function (card, d) {
     card.appendChild(el("p", "qtext", t("flagsQ")));
     var qf = el("div", "qflag"); qf.appendChild(flagImg(d, "")); card.appendChild(qf);
@@ -1766,7 +1864,7 @@ var quizFlags = makeQuiz(document.getElementById("quiz-flags"), {
   missLabel: function (d) { return both(d.ar, d.en); }
 });
 var quizCaps = makeQuiz(document.getElementById("quiz-caps"), {
-  key: "caps", kind: "k", pool: DATA.filter(function (d) { return !NO_CAP_QUIZ[d.iso]; }),
+  key: "caps", titleKey: "tabCaps", kind: "k", pool: DATA.filter(function (d) { return !NO_CAP_QUIZ[d.iso]; }),
   prompt: function (card, d) {
     var qs = el("div", "qflag small"); qs.appendChild(flagImg(d, "")); card.appendChild(qs);
     card.appendChild(el("p", "qtext", t("capsQ", { name: nameOf(d) })));
@@ -2304,7 +2402,7 @@ function MapView() {
 }
 var mapView = MapView();
 var quizMap = makeQuiz(document.getElementById("quiz-map"), {
-  key: "map", kind: "m", pool: DATA, map: mapView,
+  key: "map", titleKey: "tabMap", kind: "m", pool: DATA, map: mapView,
   prompt: function (card, d) {
     card.appendChild(el("p", "qtext", t("mapQ", { name: nameOf(d) })));
     card.appendChild(el("p", "alt", t("mapHint")));
@@ -2314,7 +2412,7 @@ var quizMap = makeQuiz(document.getElementById("quiz-map"), {
 
 var mapRevView = MapView();
 var quizMapRev = makeQuiz(document.getElementById("quiz-maprev"), {
-  key: "maprev", kind: "c", pool: DATA.filter(function (d) { return d.iso.indexOf("GB-") !== 0; }),
+  key: "maprev", titleKey: "tabMapRev", kind: "c", pool: DATA.filter(function (d) { return d.iso.indexOf("GB-") !== 0; }),
   prompt: function (card, d) {
     card.appendChild(el("p", "qtext", t("mapRevQ")));
     card.appendChild(mapRevView.node);
@@ -2326,7 +2424,7 @@ var quizMapRev = makeQuiz(document.getElementById("quiz-maprev"), {
 });
 function lmName(d) { var s = lang === "ar" ? INFO[d.iso].lmAr : INFO[d.iso].lmEn; return s.replace(/\s*[\(（].*?[\)）]/g, "").trim(); }
 var quizLm = makeQuiz(document.getElementById("quiz-lm"), {
-  key: "lm", kind: "c",
+  key: "lm", titleKey: "tabLm", kind: "c",
   pool: DATA.filter(function (d) {
     var i = INFO[d.iso]; if (!i || d.iso.indexOf("GB-") === 0) return false;
     var a = (i.lmAr + " " + i.lmEn).toLowerCase();
@@ -2348,7 +2446,7 @@ function subSwitch(boxId, items) {
   }
   function show() { items.forEach(function (it, i) { it[1].hidden = i !== cur; }); if (items[cur][2]) items[cur][2](); }
   draw(); show();
-  return { draw: draw, show: show };
+  return { draw: draw, show: show, select: function (i) { cur = i; draw(); show(); } };
 }
 var mapSw = subSwitch("sw-map", [["mmFind", document.getElementById("quiz-map"), function () { mapView.onShow(); }], ["mmName", document.getElementById("quiz-maprev"), function () { mapRevView.onShow(); }]]);
 var cmpSw = subSwitch("sw-cmp", [["pnQ", document.getElementById("quiz-cmp")], ["pnLm", document.getElementById("quiz-lm")]]);
@@ -2900,7 +2998,8 @@ var cmp = (function () {
   function renderSetup() {
     stopTick(); root.textContent = "";
     var card = el("div", "qcard");
-    card.appendChild(el("p", "qtext", t("nbType")));
+    card.appendChild(el("h2", "setttl", t("tabCmpT")));
+    card.appendChild(el("p", "setlbl", t("nbType")));
     var ty = el("div", "chips"); ty.style.justifyContent = "center"; ty.style.marginBottom = "14px";
     [["pick", t("tyCmp")], ["nb", t("tyNb")]].forEach(function (x) {
       var b = el("button", "chip", x[1]); b.type = "button"; b.setAttribute("aria-pressed", S.type === x[0] ? "true" : "false");
@@ -2908,7 +3007,7 @@ var cmp = (function () {
     });
     card.appendChild(ty);
     if (S.type === "pick") {
-      card.appendChild(el("p", "qtext", t("cmpTopic")));
+      card.appendChild(el("p", "setlbl", t("cmpTopic")));
       var tr = el("div", "chips"); tr.style.justifyContent = "center"; tr.style.marginBottom = "14px";
       TOPICS.forEach(function (x) {
         var b = el("button", "chip", t(x[1])); b.type = "button"; b.setAttribute("aria-pressed", S.topic === x[0] ? "true" : "false");
@@ -2916,20 +3015,23 @@ var cmp = (function () {
       });
       card.appendChild(tr);
     }
-    card.appendChild(el("p", "qtext", t("whichCont")));
-    var gr = el("div", "chips"); gr.style.justifyContent = "center"; gr.style.marginBottom = "14px";
+    card.appendChild(el("p", "setlbl", t("whichCont")));
+    var gr = el("div", "chips"); gr.style.justifyContent = "center";
     [["all", t("all")], ["F", CONT.F[lang]], ["A", CONT.A[lang]], ["E", CONT.E[lang]], ["N", CONT.N[lang]], ["S", CONT.S[lang]], ["O", CONT.O[lang]]].forEach(function (x) {
       var b = el("button", "chip", x[1]); b.type = "button"; b.setAttribute("aria-pressed", S.g === x[0] ? "true" : "false");
       b.addEventListener("click", function () { S.g = x[0]; renderSetup(); }); gr.appendChild(b);
     });
     card.appendChild(gr);
-    card.appendChild(el("p", "qtext", t("howMany")));
-    var opts = el("div", "opts"), lines = [];
+    card.appendChild(el("p", "setlbl", t("howMany")));
+    var opts = el("div", "chips"), lines = []; opts.style.justifyContent = "center";
+    if (S.pick !== 10 && S.pick !== 20) S.pick = 10;
     [10, 20].forEach(function (n) {
-      var b = el("button", "opt", nCount(n)); b.type = "button"; b.addEventListener("click", function () { start(n); }); opts.appendChild(b);
+      var b = el("button", "chip", nCount(n)); b.type = "button"; b.setAttribute("aria-pressed", S.pick === n ? "true" : "false");
+      b.addEventListener("click", function () { S.pick = n; renderSetup(); }); opts.appendChild(b);
       var r = recGet(recKey(n)); if (r) lines.push(nCount(n) + ": " + fmtScore(r.score) + " / " + n + " — " + fmtTime(r.time, true));
     });
     card.appendChild(opts);
+    var go = el("button", "btn startbtn", t("startBtn")); go.type = "button"; go.addEventListener("click", function () { start(S.pick); }); card.appendChild(go);
     if (lines.length) {
       card.appendChild(el("p", "misshead", t("yourBest")));
       var ul = el("ul", "miss"); lines.forEach(function (l) { ul.appendChild(el("li", "", l)); }); card.appendChild(ul);
@@ -2941,7 +3043,7 @@ var cmp = (function () {
     var mk = S.type === "nb" ? buildNb : build;
     for (var i = 0; i < n; i++) { var q = mk(); if (!q) { S.used = {}; q = mk(); } if (q) S.qs.push(q); }
     if (!S.qs.length) return;
-    S.N = S.qs.length; S.i = 0; S.score = 0; S.wrong = []; S.cur = { done: false }; S.mode = "q"; S.t0 = Date.now(); S.endAt = null; S.rec = null; S.fx = false; S.ach = false;
+    S.N = S.qs.length; S.i = 0; S.score = 0; S.wrong = []; S.cur = { done: false }; S.mode = "q"; S.t0 = Date.now(); S.endAt = null; S.rec = null; S.fx = false; S.ach = false; S.fresh = [];
     stopTick();
     tick = setInterval(function () { var e = root.querySelector(".qtimer"); if (e && S.mode === "q") e.textContent = fmtTime(Date.now() - S.t0); }, 250);
     renderQ();
@@ -2969,6 +3071,7 @@ var cmp = (function () {
     root.appendChild(top);
     var bar = el("div", "bar"), fill = el("i"); fill.style.width = ((S.i + (S.cur.done ? 1 : 0)) / S.N * 100) + "%"; bar.appendChild(fill); root.appendChild(bar);
     var card = el("div", "qcard");
+    if (S.shownQ !== q) { S.shownQ = q; card.classList.add("qin"); }
     card.appendChild(el("p", "qtext", qText(q)));
     if (q.kind === "nb") {
       nbBody(card, q);
@@ -3032,12 +3135,8 @@ var cmp = (function () {
     if (S.endAt == null) S.endAt = Date.now();
     var elapsed = S.endAt - S.t0, answered = Math.min(S.i, S.N);
     var card = el("div", "qcard");
-    card.appendChild(el("p", "qtext", t("done")));
-    card.appendChild(el("div", "score", fmtScore(S.score) + " / " + answered));
-    var ratio = answered ? S.score / answered : 0;
-    card.appendChild(el("p", "", ratio === 1 && answered ? t("perfect") : ratio >= 0.8 ? t("great") : ratio >= 0.5 ? t("good") : t("low")));
-    card.appendChild(el("p", "", t("time") + ": " + fmtTime(elapsed, true)));
-    if (answered === S.N && !S.ach) { S.ach = true; ACH.quizDone({ key: S.type === "nb" ? "nb" : "cmp", g: S.g, N: S.N, full: false, score: S.score, elapsed: elapsed }); }
+    if (answered === S.N && !S.ach) { S.ach = true; ACH.quizDone({ key: S.type === "nb" ? "nb" : "cmp", g: S.g, N: S.N, full: false, score: S.score, elapsed: elapsed }); S.fresh = ACH.take(); }
+    resultHead(card, S.score, answered, elapsed, S.wrong.length, S.fresh);
     if (answered === S.N) {
       if (!S.rec) {
         var rk = recKey(S.N), prev = recGet(rk), kind = "none";
@@ -3053,7 +3152,9 @@ var cmp = (function () {
     }
     var again = el("button", "btn", t("again")); again.type = "button";
     again.addEventListener("click", function () { S.mode = "setup"; renderSetup(); });
-    var w = el("div", "row"); w.appendChild(again); card.appendChild(w);
+    var w = el("div", "row"); w.appendChild(again);
+    var hm2 = el("button", "btn ghost", t("navHome")); hm2.type = "button"; hm2.addEventListener("click", function () { showPanel("home"); });
+    w.appendChild(hm2); card.appendChild(w);
     if (S.wrong.length) {
       card.appendChild(el("p", "misshead", t("mistakes") + " (" + S.wrong.length + ")"));
       var ul = el("ul", "miss"); S.wrong.forEach(function (l) { ul.appendChild(el("li", "", l)); }); card.appendChild(ul);
@@ -3084,6 +3185,8 @@ function applyLang() {
   quizMapRev.rerender(); quizLm.rerender(); mapSw.draw(); cmpSw.draw();
   cmp.rerender();
   daily.rerender();
+  var cp = PANELS.filter(function (q) { return !document.getElementById('p-' + q).hidden; })[0];
+  if (cp === 'home') renderHome(); if (cp === 'ach') renderAch();
 }
 /* ---------- Theme: dark / light / auto, chosen inside the app and remembered ---------- */
 var THEME_ICON = {
@@ -3202,6 +3305,64 @@ document.getElementById("langbtn").addEventListener("click", function () {
   lang = lang === "ar" ? "en" : "ar";
   try { localStorage.setItem("lang", lang); } catch (e) {}
   applyLang();
+});
+/* ---------- Home screen ---------- */
+var ICON = {
+  flags: "M6 21V4M6 5h11l-2 4 2 4H6", caps: "M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11zM12 7.6a2.4 2.4 0 1 0 0 4.8 2.4 2.4 0 0 0 0-4.8z",
+  map: "M3 6.5l6-2.5 6 2.5 6-2.5v13.5l-6 2.5-6-2.5-6 2.5zM9 4v13.5M15 6.5V20", maprev: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9S14.6 18.4 12 21c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z",
+  cmp: "M12 4v16M7 20h10M5 7h14M5 7l-2.5 6a3 3 0 0 0 5 0zM19 7l-2.5 6a3 3 0 0 0 5 0z", lm: "M3 20h18M5 20V10M19 20V10M9 20v-6h6v6M3 10l9-6 9 6",
+  daily: "M4 8a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM8 3v4M16 3v4M4 11h16M12 13.2l1.1 2.2 2.4.3-1.8 1.7.5 2.4-2.2-1.2-2.2 1.2.5-2.4-1.8-1.7 2.4-.3z"
+};
+function svgIcon(k) { var d = document.createElement("div"); d.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + ICON[k] + '"/></svg>'; return d.firstChild; }
+function bestPct(prefs) {
+  var best = -1;
+  try {
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i);
+      if (k.indexOf("rec-") !== 0) continue;
+      for (var j = 0; j < prefs.length; j++) if (k.indexOf("rec-" + prefs[j] + "-") === 0) {
+        var n = parseInt(k.split("-").pop(), 10), r = recGet(k.slice(4));
+        if (r && n > 0) best = Math.max(best, Math.round(r.score / n * 100));
+      }
+    }
+  } catch (e) {}
+  return best;
+}
+function goChallenge(p, sub) {
+  showPanel(p);
+  if (p === "map") mapSw.select(sub || 0);
+  if (p === "cmp") cmpSw.select(sub || 0);
+}
+function renderHome() {
+  var box = document.getElementById("home"); box.textContent = "";
+  var dd = null; try { dd = JSON.parse(localStorage.getItem("daily-v1")); } catch (e) {}
+  var done = dd && dd.date === todayKey() && dd.done;
+  var db = el("button", "home-daily"); db.type = "button"; db.appendChild(svgIcon("daily"));
+  var tx = el("div", ""); tx.appendChild(el("b", "", t("tabDaily")));
+  tx.appendChild(el("span", "", done ? t("hdDailyDone", { s: fmtScore(dd.score || 0), n: 30 }) : t("hdDailyTodo")));
+  db.appendChild(tx); db.addEventListener("click", function () { showPanel("daily"); }); box.appendChild(db);
+  var st = el("div", "hstats"), ac = ACH.count();
+  st.appendChild(el("div", "hstat", "🔥 " + t("hStreak", { n: STREAK.current() })));
+  st.appendChild(el("div", "hstat", "🏅 " + t("hAch", { a: ac.a, n: ac.n })));
+  box.appendChild(st);
+  box.appendChild(el("p", "hlabel", t("hWelcome")));
+  var g = el("div", "hcards");
+  [["flags", "tabFlags", "hdFlags", ["flags"], "flags", 0], ["caps", "tabCaps", "hdCaps", ["caps"], "caps", 0], ["map", "tabMap", "hdMap", ["map"], "map", 0],
+   ["maprev", "tabMapRev", "hdMapRev", ["maprev"], "map", 1], ["cmp", "tabCmpT", "hdCmp", ["cmp"], "cmp", 0], ["lm", "tabLm", "hdLm", ["lm"], "cmp", 1]].forEach(function (c) {
+    var b = el("button", "hcard"); b.type = "button";
+    var hi = el("div", "hi"); hi.appendChild(svgIcon(c[0])); b.appendChild(hi);
+    b.appendChild(el("b", "", t(c[1]))); b.appendChild(el("div", "hd", t(c[2])));
+    var bp = bestPct(c[3]); b.appendChild(el("div", "hb", bp >= 0 ? t("hBest", { p: bp }) : t("hNone")));
+    b.addEventListener("click", function () { goChallenge(c[4], c[5]); });
+    g.appendChild(b);
+  });
+  box.appendChild(g);
+}
+function renderAch() { var b = document.getElementById("achbox"); b.textContent = ""; b.appendChild(ACH.render()); }
+["flags", "caps", "cmp", "map"].forEach(function (p) {
+  var bar = el("div", "backbar"), bb = el("button", "backbtn"); bb.type = "button"; bb.setAttribute("data-i18n", "backHome");
+  bb.addEventListener("click", function () { showPanel("home"); }); bar.appendChild(bb);
+  var sec = document.getElementById("p-" + p); sec.insertBefore(bar, sec.firstChild);
 });
 applyLang();
 </script>
