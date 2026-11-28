@@ -195,6 +195,22 @@ dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; font-variant-numeric:
 .hit { fill: transparent; stroke: none; pointer-events: all; }
 .mapmsg { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 16px; text-align: center; color: var(--muted); }
 .mapmsg p { margin: 0; }
+.fshud { display: none; position: absolute; z-index: 3; top: 0; inset-inline: 0; padding: calc(10px + env(safe-area-inset-top, 0px)) max(12px, env(safe-area-inset-left, 0px)) 12px max(12px, env(safe-area-inset-right, 0px));
+  background: color-mix(in srgb, var(--surface) 94%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); box-shadow: var(--shadow); }
+.mapbox.full .fshud { display: block; }
+.fshud .fsrow { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.fshud .fsq { flex: 1; min-width: 0; font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; line-height: 1.3; overflow-wrap: anywhere; }
+.fshud .fsq .fimg { width: 34px; display: inline-block; vertical-align: middle; margin-inline-end: 8px; border-radius: 3px; }
+.fshud .fsstat { display: flex; justify-content: space-between; gap: 10px; margin-top: 4px; font-size: .85rem; color: var(--muted); }
+.fshud .fsfb { margin: 6px 0 0; font-weight: 600; min-height: 1.4em; }
+.fshud .fsfb.good { color: var(--good); }
+.fshud .fsfb.bad { color: var(--bad); }
+.fshud .fsbtns { display: flex; gap: 8px; margin-top: 6px; }
+.fshud .btn { padding: 7px 18px; font-size: .9rem; }
+.mapbox.full { position: fixed; inset: 0; width: auto; height: auto; margin: 0; border: 0; border-radius: 0; z-index: 35; }
+.mapbox.full .zoom { top: auto; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); inset-inline-end: max(12px, env(safe-area-inset-right, 0px)); }
+body.mapfs { overflow: hidden; }
+body.mapfs .tabs { display: none; }
 .zoom { position: absolute; top: 8px; inset-inline-end: 8px; display: flex; flex-direction: column; gap: 6px; }
 .zbtn { width: 40px; height: 40px; display: grid; place-items: center; cursor: pointer; touch-action: manipulation; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
 .zbtn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
@@ -527,6 +543,7 @@ var STR = {
     missChip: "أخطائي ({n})", missInfo: "اختبار من الدول التي أخطأت فيها سابقاً، ولا يدخل في الأرقام القياسية أو الترتيب.",
     streakDays: "أيام متتالية: {n}", streakBest: "أفضل سلسلة: {n}", streakStart: "ابدأ سلسلتك اليوم!",
     setTitle: "الإعدادات", setTheme: "المظهر", setSound: "الأصوات", setVib: "الاهتزاز", thDark: "داكن", thLight: "فاتح", thAuto: "تلقائي", on: "تشغيل", off: "إيقاف",
+    zFull: "ملء الشاشة", zExit: "تصغير الشاشة", mapNextQ: "السؤال التالي",
     navCmp: "مقارنة", cmpTopic: "اختر نوع الأسئلة", tpMix: "مزيج", tpArea: "المساحة", tpPop: "السكان", tpYear: "الاستقلال", tpBorder: "الحدود", tpRank: "ترتيب 3 دول",
     qAreaMax: "أي دولة هي الأكبر مساحة؟", qAreaMin: "أي دولة هي الأصغر مساحة؟", qPopMax: "أي دولة هي الأكثر سكاناً؟", qPopMin: "أي دولة هي الأقل سكاناً؟",
     qYearMin: "أي دولة نالت استقلالها أولاً (الأقدم)؟", qYearMax: "أي دولة نالت استقلالها أخيراً (الأحدث)؟", qBorder: "أي من هذه الدول تحدّ {name} براً؟",
@@ -579,6 +596,7 @@ var STR = {
     missChip: "My mistakes ({n})", missInfo: "A quiz of the countries you got wrong before. It doesn't count towards records or the ranking.",
     streakDays: "Day streak: {n}", streakBest: "Best streak: {n}", streakStart: "Start your streak today!",
     setTitle: "Settings", setTheme: "Appearance", setSound: "Sounds", setVib: "Vibration", thDark: "Dark", thLight: "Light", thAuto: "Auto", on: "On", off: "Off",
+    zFull: "Full screen", zExit: "Exit full screen", mapNextQ: "Next question",
     navCmp: "Compare", cmpTopic: "Choose the question type", tpMix: "Mixed", tpArea: "Area", tpPop: "Population", tpYear: "Independence", tpBorder: "Borders", tpRank: "Rank 3 countries",
     qAreaMax: "Which country has the largest area?", qAreaMin: "Which country has the smallest area?", qPopMax: "Which country has the most people?", qPopMin: "Which country has the fewest people?",
     qYearMin: "Which country became independent first (the oldest)?", qYearMax: "Which country became independent most recently?", qBorder: "Which of these countries shares a land border with {name}?",
@@ -1247,6 +1265,7 @@ function missMark(kind, iso, ok) {
   try { localStorage.setItem("miss-v1", JSON.stringify(m)); } catch (e) {}
 }
 function missUnion() { var m = missLoad(), u = {}; for (var k in m) for (var c in m[k]) u[c] = 1; return u; }
+function missKind(kind) { return missLoad()[kind] || {}; }
 function todayKey() { var d = new Date(); function p2(x) { return (x < 10 ? "0" : "") + x; } return d.getFullYear() + "-" + p2(d.getMonth() + 1) + "-" + p2(d.getDate()); }
 var STREAK = (function () {
   function load() { try { var r = JSON.parse(localStorage.getItem("streak-v1")); if (r && r.last) return r; } catch (e) {} return { last: "", count: 0, best: 0 }; }
@@ -1277,12 +1296,12 @@ function makeQuiz(root, cfg) {
 
   function poolFor() {
     if (S.g === "all") return cfg.pool;
-    if (S.g === "miss") { var u = missUnion(); return cfg.pool.filter(function (d) { return u[d.iso]; }); }
+    if (S.g === "miss") { var u = missKind(cfg.key); return cfg.pool.filter(function (d) { return u[d.iso]; }); }
     return cfg.pool.filter(function (d) { return d.c === S.g; });
   }
   function recKey(n) { return cfg.key + (S.g === "all" ? "" : "-" + S.g) + "-" + n; }
 
-  function missCount() { var u = missUnion(); return cfg.pool.filter(function (d) { return u[d.iso]; }).length; }
+  function missCount() { var u = missKind(cfg.key); return cfg.pool.filter(function (d) { return u[d.iso]; }).length; }
 
   function renderSetup() {
     root.textContent = "";
@@ -1347,7 +1366,8 @@ function makeQuiz(root, cfg) {
   function startTick() {
     stopTick();
     tick = setInterval(function () {
-      var e = root.querySelector(".qtimer");
+      var es = root.querySelectorAll(".qtimer"), e = es[0];
+      for (var ei = 1; ei < es.length; ei++) es[ei].textContent = fmtTime(Date.now() - S.t0);
       if (e && S.mode === "q") e.textContent = fmtTime(Date.now() - S.t0);
     }, 250);
   }
@@ -1453,6 +1473,7 @@ function makeQuiz(root, cfg) {
       var skip = el("button", "btn ghost", t("skip")); skip.type = "button";
       skip.addEventListener("click", function () { M.giveUp(); });
       row.appendChild(skip);
+      M.hud({ d: d, title: t("mapQ", { name: nameOf(d) }), stats: t("qOf", { i: S.i + 1, n: S.N }) + " · " + t("points") + ": " + fmtScore(S.score) + " / " + S.N, t0: S.t0, skip: function () { M.giveUp(); } });
     } else {
       fb.textContent = M.feedback(S.cur, d);
       fb.className = "fb " + (S.cur.ok ? "good" : "bad");
@@ -1467,6 +1488,7 @@ function makeQuiz(root, cfg) {
       }
       next.addEventListener("click", go);
       row.appendChild(next);
+      M.hud({ d: d, title: t("mapQ", { name: nameOf(d) }), stats: t("qOf", { i: S.i + 1, n: S.N }) + " · " + t("points") + ": " + fmtScore(S.score) + " / " + S.N, t0: S.t0, status: fb.textContent, ok: S.cur.ok, next: go, nextLabel: last ? t("result") : t("mapNextQ") });
       setTimeout(go, 1500);
     }
     card.appendChild(fb);
@@ -1523,6 +1545,7 @@ function makeQuiz(root, cfg) {
 
   function renderEnd() {
     root.textContent = "";
+    if (cfg.map) cfg.map.setFull(false);
     if (S.endAt == null) { S.endAt = Date.now(); stopTick(); }
     S.elapsed = S.endAt - S.t0;
     if (S.duel) {
@@ -1869,7 +1892,8 @@ function MapView() {
     zoomBox = el("div", "zoom");
     [["zIn", "M12 5v14M5 12h14", function () { zoomBy(1.9); }],
      ["zOut", "M5 12h14", function () { zoomBy(1 / 1.9); }],
-     ["zFit", "M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5", function () { resetView(); }]].forEach(function (b) {
+     ["zFit", "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9S14.5 18.5 12 21c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z", function () { resetView(); }],
+     ["zFull", "M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5", function () { setFull(!node.classList.contains("full")); }]].forEach(function (b) {
       var btn = el("button", "zbtn"); btn.type = "button";
       btn.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + b[1] + '"/></svg>';
       btn.addEventListener("click", b[2]);
@@ -1985,7 +2009,7 @@ function MapView() {
   /* gestures: one finger pans, two fingers pinch, a quick still touch taps */
   function dist(a, b) { return Math.sqrt((a.x - b.x) * (a.x - b.x) + (a.y - b.y) * (a.y - b.y)); }
   node.addEventListener("pointerdown", function (e) {
-    if (!ready || (e.target.closest && e.target.closest(".zoom"))) return;
+    if (!ready || (e.target.closest && e.target.closest(".zoom, .fshud"))) return;
     if (anim) { cancelAnimationFrame(anim); anim = 0; }
     try { node.setPointerCapture(e.pointerId); } catch (x) {}
     P[e.pointerId] = { x: e.clientX, y: e.clientY };
@@ -2031,6 +2055,41 @@ function MapView() {
   if (window.ResizeObserver) new ResizeObserver(layout).observe(node);
   else window.addEventListener("resize", layout);
 
+  var hudEl = el("div", "fshud"), hudInfo = null;
+  node.appendChild(hudEl);
+  function setFull(on) {
+    on = !!on;
+    if (node.classList.contains("full") === on) return;
+    node.classList.toggle("full", on);
+    document.body.classList.toggle("mapfs", on);
+    zBtns.forEach(function (b) {
+      if (b.dataset.k !== "zFull") return;
+      var pth = b.querySelector("path");
+      if (pth) pth.setAttribute("d", on ? "M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" : "M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5");
+      b.setAttribute("aria-label", t(on ? "zExit" : "zFull"));
+    });
+    drawHud();
+    requestAnimationFrame(function () { layout(); });
+  }
+  function drawHud() {
+    hudEl.textContent = "";
+    var i = hudInfo; if (!i) return;
+    var r1 = el("div", "fsrow"), q = el("div", "fsq");
+    q.appendChild(flagImg(i.d, "mini")); q.appendChild(document.createTextNode(i.title));
+    var x = el("button", "zbtn"); x.type = "button"; x.setAttribute("aria-label", t("zExit"));
+    x.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+    x.addEventListener("click", function () { setFull(false); });
+    r1.appendChild(q); r1.appendChild(x); hudEl.appendChild(r1);
+    var st2 = el("div", "fsstat"); st2.appendChild(el("span", "", i.stats));
+    st2.appendChild(el("span", "qtimer", fmtTime(Date.now() - i.t0))); hudEl.appendChild(st2);
+    if (i.status) hudEl.appendChild(el("p", "fsfb " + (i.ok ? "good" : "bad"), i.status));
+    var bt = el("div", "fsbtns");
+    if (i.skip) { var sk = el("button", "btn ghost", t("skip")); sk.type = "button"; sk.addEventListener("click", i.skip); bt.appendChild(sk); }
+    if (i.next) { var nx = el("button", "btn", i.nextLabel || t("next")); nx.type = "button"; nx.addEventListener("click", i.next); bt.appendChild(nx); }
+    if (bt.childNodes.length) hudEl.appendChild(bt);
+  }
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && node.classList.contains("full")) setFull(false); });
+
   function refresh() {
     msgEl.textContent = "";
     msgEl.hidden = ready;
@@ -2045,7 +2104,7 @@ function MapView() {
       } else msgEl.appendChild(el("p", "", t("mapLoading")));
     } else {
       svg.setAttribute("aria-label", t("mapAria"));
-      zBtns.forEach(function (b) { b.setAttribute("aria-label", t(b.dataset.k)); });
+      zBtns.forEach(function (b) { b.setAttribute("aria-label", t(b.dataset.k === "zFull" && node.classList.contains("full") ? "zExit" : b.dataset.k)); });
     }
   }
   function ensure() {
@@ -2066,6 +2125,8 @@ function MapView() {
   return {
     node: node,
     refresh: refresh,
+    setFull: setFull,
+    hud: function (info) { hudInfo = info; drawHud(); },
     onShow: function () { ensure(); layout(); },
     resetView: resetView,
     begin: function (d, cb) { clearMarks(); current = { d: d, cb: cb, answered: false }; accepting = ready; ensure(); },
@@ -2334,7 +2395,7 @@ var daily = (function () {
     var bar = el("div", "bar"), fill = el("i");
     fill.style.width = ((s.i * 3 + s.step + (s.ans ? 1 : 0)) / TOTAL * 100) + "%";
     bar.appendChild(fill); root.appendChild(bar);
-    timer = setInterval(function () { var e = root.querySelector(".qtimer"); if (e) e.textContent = fmtTime(Date.now() - s.t0); }, 250);
+    timer = setInterval(function () { root.querySelectorAll(".qtimer").forEach(function (e) { e.textContent = fmtTime(Date.now() - s.t0); }); }, 250);
 
     var card = el("div", "qcard");
     var steps = el("div", "steps");
@@ -2407,11 +2468,13 @@ var daily = (function () {
       mapV.begin(d, function (res) {
         if (state() !== s || s.ans) return;
         s.ans = { ok: res.ok, tap: res.tap || null, skipped: !!res.skipped };
+        mapV.setFull(false);
         record(s, res.ok); render();
       });
       var sk = el("button", "btn ghost", t("skip")); sk.type = "button";
       sk.addEventListener("click", function () { mapV.giveUp(); });
       row.appendChild(sk);
+      mapV.hud({ d: d, title: t("mapQ", { name: nameOf(d) }), stats: t("qOf", { i: s.i + 1, n: NQ }) + " · " + t("points") + ": " + fmtScore(s.score) + " / " + TOTAL, t0: s.t0, skip: function () { mapV.giveUp(); } });
     } else {
       fb.textContent = mapV.feedback(s.ans); fb.className = "fb " + (s.ans.ok ? "good" : "bad");
       var qi = s.i, st = s.step, went = false;
