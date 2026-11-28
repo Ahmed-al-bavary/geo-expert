@@ -573,6 +573,8 @@ var STR = {
     nbDup: "أضفتها سابقاً", nbUnknown: "لم أتعرف على هذا الاسم", nbWrongT: "ليست من الجيران (أخطاء: {w})", nbReveal: "لا أعرف (اكشف الباقي)", nbType: "نوع الاختبار",
     lbRank: "الترتيب", lbAch: "الإنجازات", achCount: "{a} من {n} إنجازاً", achNew: "إنجاز جديد", achLocked: "مقفل",
     mmFind: "حدّد الموقع", mmName: "اكتب الاسم", mapRevQ: "ما اسم الدولة المظلّلة على الخريطة؟", mapRevHint: "كبّر الخريطة وحرّكها لتتعرّف على الشكل.", pnQ: "الأسئلة", pnLm: "المعالم", lmQ: "في أي دولة يقع «{lm}»؟",
+    bkTitle: "نسخة احتياطية", bkHelp: "انسخ بياناتك (الإنجازات والسجلات والأخطاء) واحفظها في ملاحظاتك، ثم الصقها هنا على أي جهاز لاستعادتها.", bkCopy: "نسخ بياناتي", bkCopied: "تم النسخ. احفظ الرمز في مكان آمن.", bkCopyFail: "تعذّر النسخ تلقائياً. حدّد الرمز أدناه وانسخه يدوياً.",
+    bkPh: "الصق رمز النسخة الاحتياطية هنا", bkRestore: "استعادة", bkBad: "رمز غير صالح. لم يتغيّر شيء.", bkDone: "تمت الاستعادة. سيُعاد تشغيل التطبيق…",
     navCmp: "مقارنة", cmpTopic: "اختر نوع الأسئلة", tpMix: "مزيج", tpArea: "المساحة", tpPop: "السكان", tpYear: "الاستقلال", tpBorder: "الحدود", tpRank: "ترتيب 3 دول",
     qAreaMax: "أي دولة هي الأكبر مساحة؟", qAreaMin: "أي دولة هي الأصغر مساحة؟", qPopMax: "أي دولة هي الأكثر سكاناً؟", qPopMin: "أي دولة هي الأقل سكاناً؟",
     qYearMin: "أي دولة نالت استقلالها أولاً (الأقدم)؟", qYearMax: "أي دولة نالت استقلالها أخيراً (الأحدث)؟", qBorder: "أي من هذه الدول تحدّ {name} براً؟",
@@ -630,6 +632,8 @@ var STR = {
     nbDup: "Already added", nbUnknown: "I didn't recognise that name", nbWrongT: "Not a neighbour (mistakes: {w})", nbReveal: "I don't know (reveal the rest)", nbType: "Quiz type",
     lbRank: "Ranking", lbAch: "Achievements", achCount: "{a} of {n} achievements", achNew: "New achievement", achLocked: "Locked",
     mmFind: "Find it", mmName: "Name it", mapRevQ: "Which country is highlighted on the map?", mapRevHint: "Zoom and pan the map to recognise the shape.", pnQ: "Questions", pnLm: "Landmarks", lmQ: "In which country is “{lm}”?",
+    bkTitle: "Backup", bkHelp: "Copy your data (achievements, records, mistakes), keep it in your notes, then paste it here on any device to restore it.", bkCopy: "Copy my data", bkCopied: "Copied. Keep the code somewhere safe.", bkCopyFail: "Couldn't copy automatically. Select the code below and copy it by hand.",
+    bkPh: "Paste your backup code here", bkRestore: "Restore", bkBad: "Invalid code. Nothing was changed.", bkDone: "Restored. The app will restart…",
     navCmp: "Compare", cmpTopic: "Choose the question type", tpMix: "Mixed", tpArea: "Area", tpPop: "Population", tpYear: "Independence", tpBorder: "Borders", tpRank: "Rank 3 countries",
     qAreaMax: "Which country has the largest area?", qAreaMin: "Which country has the smallest area?", qPopMax: "Which country has the most people?", qPopMin: "Which country has the fewest people?",
     qYearMin: "Which country became independent first (the oldest)?", qYearMax: "Which country became independent most recently?", qBorder: "Which of these countries shares a land border with {name}?",
@@ -3098,6 +3102,56 @@ function applyTheme() {
   var b = document.getElementById("setbtn");
   if (b) { b.title = t("setTitle"); b.setAttribute("aria-label", t("setTitle")); }
 }
+/* ---------- Backup / restore ---------- */
+var BK = (function () {
+  var KEYS = /^(rec-|best-|miss-v1$|streak-v1$|ach-v1$|daily-v1$|theme$|lang$|sfx$|vib$|lb-name$|lb-uid$|lb-mine$)/;
+  function jget(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
+  function put(k, v) { try { localStorage.setItem(k, typeof v === "string" ? v : JSON.stringify(v)); } catch (e) {} }
+  function has(k) { try { return localStorage.getItem(k) !== null; } catch (e) { return false; } }
+  function make() {
+    var o = {};
+    try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (KEYS.test(k)) o[k] = localStorage.getItem(k); } } catch (e) {}
+    return "GEO1:" + btoa(unescape(encodeURIComponent(JSON.stringify(o))));
+  }
+  function parse(code) {
+    code = (code || "").trim(); if (code.indexOf("GEO1:") !== 0) return null;
+    try { var o = JSON.parse(decodeURIComponent(escape(atob(code.slice(5))))); return o && typeof o === "object" && !Array.isArray(o) ? o : null; } catch (e) { return null; }
+  }
+  function pj(s) { try { return JSON.parse(s); } catch (e) { return null; } }
+  function restore(code) {
+    var o = parse(code); if (!o) return false;
+    Object.keys(o).forEach(function (k) {
+      var v = o[k]; if (!KEYS.test(k) || typeof v !== "string") return;
+      if (k === "ach-v1") {
+        var b = pj(v), a = jget(k) || { done: {}, played: {} }; if (!b) return;
+        var r = { done: a.done || {}, played: a.played || {} };
+        for (var d in (b.done || {})) if (!r.done[d]) r.done[d] = b.done[d];
+        for (var q in (b.played || {})) r.played[q] = 1;
+        put(k, r);
+      } else if (k.indexOf("rec-") === 0) {
+        var nb = pj(v), na = jget(k);
+        if (nb && typeof nb.score === "number" && typeof nb.time === "number" && (!na || typeof na.score !== "number" || nb.score > na.score || (nb.score === na.score && nb.time < na.time))) put(k, v);
+      } else if (k.indexOf("best-") === 0) {
+        var x = parseInt(v, 10) || 0, y = parseInt(localStorage.getItem(k), 10) || 0; if (x > y) put(k, String(x));
+      } else if (k === "miss-v1") {
+        var mb = pj(v), ma = jget(k) || {}; if (!mb) return;
+        for (var kind in mb) { ma[kind] = ma[kind] || {}; for (var c in mb[kind]) ma[kind][c] = 1; }
+        put(k, ma);
+      } else if (k === "streak-v1") {
+        var sb = pj(v), sa = jget(k); if (!sb || !sb.last) return;
+        if (!sa || !sa.last) put(k, sb);
+        else { var w = sb.last > sa.last ? sb : sa; w.best = Math.max(sa.best || 0, sb.best || 0, w.count || 0); put(k, w); }
+      } else if (k === "lb-mine") {
+        var lb = pj(v), la = jget(k) || {}; if (!lb) return;
+        for (var bk in lb) { var e1 = la[bk], e2 = lb[bk]; if (!e1 || (e2 && typeof e2.s === "number" && (typeof e1.s !== "number" || e2.s > e1.s))) la[bk] = e2; }
+        put(k, la);
+      } else if (k === "lb-uid") { put(k, v); }
+      else if (!has(k) || k === "lb-name" && !localStorage.getItem(k)) { put(k, v); }
+    });
+    return true;
+  }
+  return { make: make, restore: restore, valid: function (c) { return !!parse(c); } };
+})();
 function openSettings() {
   var mask = document.getElementById("lbmask");
   mask.hidden = false; mask.textContent = "";
@@ -3122,6 +3176,25 @@ function openSettings() {
   });
   group(t("setSound"), [[true, t("on")], [false, t("off")]], SFX.state.sound, function (v) { SFX.set("sound", v); if (v) SFX.play("ok"); });
   group(t("setVib"), [[true, t("on")], [false, t("off")]], SFX.state.vib, function (v) { SFX.set("vib", v); if (v) SFX.play("ok"); });
+  sheet.appendChild(el("p", "misshead", t("bkTitle")));
+  sheet.appendChild(el("p", "alt", t("bkHelp")));
+  var ta = el("textarea", "ans"); ta.rows = 3; ta.placeholder = t("bkPh"); ta.setAttribute("aria-label", t("bkPh")); ta.setAttribute("dir", "ltr"); ta.style.width = "100%";
+  var msg = el("p", "fb"); msg.setAttribute("aria-live", "polite");
+  var rowb = el("div", "row");
+  var cp = el("button", "btn ghost", t("bkCopy")); cp.type = "button";
+  cp.addEventListener("click", function () {
+    var code = BK.make(); ta.value = code; msg.className = "fb good"; msg.textContent = t("bkCopied");
+    function fail() { msg.className = "fb bad"; msg.textContent = t("bkCopyFail"); ta.focus(); ta.select(); }
+    try { navigator.clipboard.writeText(code).catch(fail); } catch (e) { fail(); }
+  });
+  var rs = el("button", "btn", t("bkRestore")); rs.type = "button";
+  rs.addEventListener("click", function () {
+    if (!BK.valid(ta.value)) { msg.className = "fb bad"; msg.textContent = t("bkBad"); return; }
+    BK.restore(ta.value); msg.className = "fb good"; msg.textContent = t("bkDone");
+    setTimeout(function () { location.reload(); }, 1200);
+  });
+  rowb.appendChild(cp); rowb.appendChild(rs);
+  sheet.appendChild(ta); sheet.appendChild(rowb); sheet.appendChild(msg);
   mask.appendChild(sheet);
 }
 document.getElementById("setbtn").addEventListener("click", openSettings);
