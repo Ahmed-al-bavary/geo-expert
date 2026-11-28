@@ -71,6 +71,19 @@ body {
 main { max-width: 1100px; margin: 0 auto; position: relative; }
 .lbmask { position: fixed; inset: 0; z-index: 40; display: flex; align-items: flex-end; justify-content: center; background: rgba(5, 9, 18, .6); }
 .lbmask[hidden] { display: none; }
+.achtoast { position: fixed; z-index: 60; inset-inline: 0; margin-inline: auto; width: max-content; max-width: calc(100% - 32px); top: calc(14px + env(safe-area-inset-top, 0px));
+  display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-radius: 16px; background: var(--accent); color: var(--accent-ink); box-shadow: var(--shadow); font-weight: 600; animation: achin .35s ease-out; }
+@keyframes achin { from { transform: translateY(-20px); opacity: 0; } to { transform: none; opacity: 1; } }
+.achgrid { display: grid; gap: 8px; margin-top: 10px; }
+.ach { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 14px; background: var(--surface2); border: 1px solid var(--line); }
+.ach .ai { font-size: 1.6rem; width: 40px; text-align: center; flex: none; }
+.ach .at { font-weight: 700; }
+.ach .ad { font-size: .82rem; color: var(--muted); }
+.ach.locked { opacity: .55; }
+.ach.locked .ai { filter: grayscale(1); }
+.ach.got { border-color: var(--gold); background: var(--accent-soft); }
+.nbin { display: flex; gap: 8px; margin-top: 10px; }
+.nbin input { flex: 1; min-width: 0; }
 .copts { display: grid; gap: 10px; margin: 14px 0 6px; text-align: start; }
 .copt { display: flex; align-items: center; gap: 12px; width: 100%; cursor: pointer; font: inherit; font-weight: 600; color: var(--ink); background: var(--surface2); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; text-align: start; position: relative; }
 .copt .fimg { width: 44px; flex: none; border-radius: 4px; }
@@ -391,7 +404,7 @@ var RAW = `
 سوريا|Syria|دمشق|Damascus|23.2|1946|فرنسا|A|SY|العربية|الليرة السورية|ar
 لبنان|Lebanon|بيروت|Beirut|5.4|1943|فرنسا|A|LB|العربية|الليرة اللبنانية|ar
 الأردن|Jordan|عمّان|Amman|11.3|1946|بريطانيا|A|JO|العربية|الدينار الأردني|ar
-فلسطين|Palestine|القدس|Jerusalem|5.5|1988|الانتداب البريطاني، ثم الاحتلال الإسرائيلي (إعلان الدولة 1988)|A|PS|العربية|الجنيه الفلسطيني|ar
+فلسطين|Palestine|القدس|Jerusalem|5.5|1988|الانتداب البريطاني، ثم الاحتلال الصهيوني (إعلان الدولة 1988) (اللهم انصر إخواننا في فلسطين)|A|PS|العربية|الجنيه الفلسطيني|ar
 تركيا|Türkiye|أنقرة|Ankara|85.6|1923|لم تُستعمر، قامت الجمهورية بعد الدولة العثمانية|A|TR|التركية|الليرة التركية|tr
 إيران|Iran|طهران|Tehran|89.2|0|لم تُستعمر|A|IR|الفارسية|الريال الإيراني|en
 أفغانستان|Afghanistan|كابول|Kabul|42.2|1919|بريطانيا|A|AF|البشتو والدرية|الأفغاني|en
@@ -544,6 +557,9 @@ var STR = {
     streakDays: "أيام متتالية: {n}", streakBest: "أفضل سلسلة: {n}", streakStart: "ابدأ سلسلتك اليوم!",
     setTitle: "الإعدادات", setTheme: "المظهر", setSound: "الأصوات", setVib: "الاهتزاز", thDark: "داكن", thLight: "فاتح", thAuto: "تلقائي", on: "تشغيل", off: "إيقاف",
     zFull: "ملء الشاشة", zExit: "تصغير الشاشة", mapNextQ: "السؤال التالي",
+    tyCmp: "مقارنة", tyNb: "الجيران", qNb: "اكتب الدول التي تحدّ {name} براً", nbCount: "عدد الجيران: {n}", nbAdd: "إضافة", nbPh: "اكتب اسم دولة", nbFound: "وجدت {a} من {n}",
+    nbDup: "أضفتها سابقاً", nbUnknown: "لم أتعرف على هذا الاسم", nbWrongT: "ليست من الجيران (أخطاء: {w})", nbReveal: "لا أعرف (اكشف الباقي)", nbType: "نوع الاختبار",
+    lbRank: "الترتيب", lbAch: "الإنجازات", achCount: "{a} من {n} إنجازاً", achNew: "إنجاز جديد", achLocked: "مقفل",
     navCmp: "مقارنة", cmpTopic: "اختر نوع الأسئلة", tpMix: "مزيج", tpArea: "المساحة", tpPop: "السكان", tpYear: "الاستقلال", tpBorder: "الحدود", tpRank: "ترتيب 3 دول",
     qAreaMax: "أي دولة هي الأكبر مساحة؟", qAreaMin: "أي دولة هي الأصغر مساحة؟", qPopMax: "أي دولة هي الأكثر سكاناً؟", qPopMin: "أي دولة هي الأقل سكاناً؟",
     qYearMin: "أي دولة نالت استقلالها أولاً (الأقدم)؟", qYearMax: "أي دولة نالت استقلالها أخيراً (الأحدث)؟", qBorder: "أي من هذه الدول تحدّ {name} براً؟",
@@ -597,6 +613,9 @@ var STR = {
     streakDays: "Day streak: {n}", streakBest: "Best streak: {n}", streakStart: "Start your streak today!",
     setTitle: "Settings", setTheme: "Appearance", setSound: "Sounds", setVib: "Vibration", thDark: "Dark", thLight: "Light", thAuto: "Auto", on: "On", off: "Off",
     zFull: "Full screen", zExit: "Exit full screen", mapNextQ: "Next question",
+    tyCmp: "Compare", tyNb: "Neighbours", qNb: "Type the countries that share a land border with {name}", nbCount: "Number of neighbours: {n}", nbAdd: "Add", nbPh: "Type a country name", nbFound: "You found {a} of {n}",
+    nbDup: "Already added", nbUnknown: "I didn't recognise that name", nbWrongT: "Not a neighbour (mistakes: {w})", nbReveal: "I don't know (reveal the rest)", nbType: "Quiz type",
+    lbRank: "Ranking", lbAch: "Achievements", achCount: "{a} of {n} achievements", achNew: "New achievement", achLocked: "Locked",
     navCmp: "Compare", cmpTopic: "Choose the question type", tpMix: "Mixed", tpArea: "Area", tpPop: "Population", tpYear: "Independence", tpBorder: "Borders", tpRank: "Rank 3 countries",
     qAreaMax: "Which country has the largest area?", qAreaMin: "Which country has the smallest area?", qPopMax: "Which country has the most people?", qPopMin: "Which country has the fewest people?",
     qYearMin: "Which country became independent first (the oldest)?", qYearMax: "Which country became independent most recently?", qBorder: "Which of these countries shares a land border with {name}?",
@@ -885,7 +904,7 @@ var FROM_EN = mk({
   "لم تُستعمر، وُحِّدت المملكة عام 1932": "Never colonized; kingdom unified in 1932",
   "بريطانيا في الجنوب، والدولة العثمانية في الشمال (1918)": "Britain (south) and the Ottoman Empire (north, 1918)",
   "لم تُستعمر، مع نفوذ برتغالي وبريطاني": "Never colonized; Portuguese and British influence",
-  "الانتداب البريطاني، ثم الاحتلال الإسرائيلي (إعلان الدولة 1988)": "British Mandate, then Israeli occupation (state declared 1988)",
+  "الانتداب البريطاني، ثم الاحتلال الصهيوني (إعلان الدولة 1988) (اللهم انصر إخواننا في فلسطين)": "British Mandate, then Zionist occupation (state declared 1988) (O God, grant victory to our brothers in Palestine)",
   "الانتداب البريطاني": "British Mandate", "لم تُستعمر، قامت الجمهورية بعد الدولة العثمانية": "Never colonized; republic founded after the Ottoman Empire",
   "لم تُستعمر": "Never colonized", "باكستان": "Pakistan", "ماليزيا، وسابقًا بريطانيا": "Malaysia, formerly Britain", "هولندا": "Netherlands",
   "الولايات المتحدة، وسابقًا إسبانيا": "United States, formerly Spain", "إندونيسيا، وسابقًا البرتغال": "Indonesia, formerly Portugal",
@@ -1284,6 +1303,82 @@ function streakLine() {
   var p = el("p", "rec", n ? "🔥 " + t("streakDays", { n: n }) + (STREAK.best() > n ? " · " + t("streakBest", { n: STREAK.best() }) : "") : "🔥 " + t("streakStart"));
   return p;
 }
+/* ---------- Achievements ---------- */
+var ACH = (function () {
+  var LIST = [
+    ["dailyFirst", "🌅", "أول تحدٍّ يومي", "أكمل تحدياً يومياً واحداً", "First daily", "Complete one daily challenge"],
+    ["streak3", "🔥", "ثلاثة أيام متتالية", "العب التحدي اليومي 3 أيام متتالية", "3-day streak", "Play the daily challenge 3 days in a row"],
+    ["streak7", "🔥", "أسبوع متتالٍ", "العب التحدي اليومي 7 أيام متتالية", "7-day streak", "Play the daily challenge 7 days in a row"],
+    ["streak30", "🏆", "شهر كامل", "العب التحدي اليومي 30 يوماً متتالياً", "30-day streak", "Play the daily challenge 30 days in a row"],
+    ["dailyPerfect", "💯", "يوم مثالي", "احصل على 30 من 30 في التحدي اليومي", "Perfect day", "Score 30 out of 30 in the daily challenge"],
+    ["flawless", "✨", "بلا أخطاء", "أنهِ اختباراً من 10 أسئلة أو أكثر بلا أي خطأ", "Flawless", "Finish a quiz of 10+ questions with no mistakes"],
+    ["cont-F", "🌍", "خبير أفريقيا", "أنهِ اختبار كل دول أفريقيا بلا أخطاء", "Africa expert", "Finish the whole Africa quiz with no mistakes"],
+    ["cont-A", "🌏", "خبير آسيا", "أنهِ اختبار كل دول آسيا بلا أخطاء", "Asia expert", "Finish the whole Asia quiz with no mistakes"],
+    ["cont-E", "🏰", "خبير أوروبا", "أنهِ اختبار كل دول أوروبا بلا أخطاء", "Europe expert", "Finish the whole Europe quiz with no mistakes"],
+    ["cont-N", "🗽", "خبير أمريكا الشمالية والوسطى", "أنهِ اختبار كل دول أمريكا الشمالية والوسطى بلا أخطاء", "North & Central America expert", "Finish the whole North & Central America quiz with no mistakes"],
+    ["cont-S", "🌎", "خبير أمريكا اللاتينية", "أنهِ اختبار كل دول أمريكا اللاتينية بلا أخطاء", "Latin America expert", "Finish the whole Latin America quiz with no mistakes"],
+    ["cont-O", "🏝️", "خبير أوقيانوسيا", "أنهِ اختبار كل دول أوقيانوسيا بلا أخطاء", "Oceania expert", "Finish the whole Oceania quiz with no mistakes"],
+    ["worldWise", "🌐", "خبير العالم", "أنهِ اختبار جميع الدول بنسبة 90% أو أكثر", "World expert", "Finish an all-countries quiz with 90% or more"],
+    ["run10", "⚡", "عشر متتالية", "أجب عن 10 أسئلة صحيحة متتالية", "Ten in a row", "Answer 10 questions correctly in a row"],
+    ["explorer", "🧭", "المستكشف", "أنهِ اختباراً في الأعلام والعواصم والخريطة والمقارنة والجيران", "Explorer", "Finish a quiz in flags, capitals, map, compare and neighbours"],
+    ["speedy", "⏱️", "سريع البديهة", "أنهِ اختباراً من 10 أسئلة أو أكثر بدقة 90% وأقل من 8 ثوانٍ للسؤال", "Quick thinker", "Finish a 10+ question quiz at 90% accuracy under 8 seconds per question"],
+    ["nbMaster", "🧩", "سيد الحدود", "أنهِ اختبار الجيران (10 أسئلة أو أكثر) بلا أخطاء", "Border master", "Finish the neighbours quiz (10+ questions) with no mistakes"],
+    ["cmpMaster", "⚖️", "سيد المقارنة", "أنهِ اختبار المقارنة (10 أسئلة أو أكثر) بلا أخطاء", "Comparison master", "Finish the comparison quiz (10+ questions) with no mistakes"],
+    ["fixer", "🛠️", "مصحّح الأخطاء", "أنهِ وضع «أخطائي» (3 أسئلة أو أكثر) بلا أخطاء", "Mistake fixer", "Finish My mistakes (3+ questions) with no mistakes"]
+  ];
+  var data = { done: {}, played: {} }, runN = 0;
+  try { var r = JSON.parse(localStorage.getItem("ach-v1")); if (r && r.done) data = { done: r.done, played: r.played || {} }; } catch (e) {}
+  function save() { try { localStorage.setItem("ach-v1", JSON.stringify(data)); } catch (e) {} }
+  function info(id) { for (var i = 0; i < LIST.length; i++) if (LIST[i][0] === id) return LIST[i]; return null; }
+  var queue = [], showing = false;
+  function toast(a) {
+    queue.push(a); if (showing) return; showing = true;
+    (function next() {
+      var a2 = queue.shift(); if (!a2) { showing = false; return; }
+      var n = el("div", "achtoast"); n.setAttribute("role", "status");
+      n.appendChild(el("span", "", a2[1])); var w = el("span", ""); w.appendChild(el("small", "", t("achNew"))); w.appendChild(document.createElement("br")); w.appendChild(document.createTextNode(lang === "ar" ? a2[2] : a2[4]));
+      document.body.appendChild(n);
+      setTimeout(function () { if (n.parentNode) n.parentNode.removeChild(n); next(); }, 3600);
+    })();
+  }
+  function unlock(id) {
+    if (data.done[id]) return;
+    data.done[id] = todayKey(); save();
+    var a = info(id); if (a) { toast(a); SFX.play("record"); }
+  }
+  function quizDone(e) {
+    var N = e.N, perfect = e.score === N;
+    if (e.g === "miss") { if (perfect && N >= 3) unlock("fixer"); return; }
+    data.played[e.key] = 1; save();
+    if (data.played.flags && data.played.caps && data.played.map && data.played.cmp && data.played.nb) unlock("explorer");
+    if (perfect && N >= 10) unlock("flawless");
+    if (e.g !== "all" && e.full && perfect && info("cont-" + e.g)) unlock("cont-" + e.g);
+    if (e.g === "all" && e.full && e.score / N >= 0.9 && e.key !== "cmp" && e.key !== "nb") unlock("worldWise");
+    if (N >= 10 && e.score / N >= 0.9 && e.elapsed / N <= 8000) unlock("speedy");
+    if (e.key === "nb" && perfect && N >= 10) unlock("nbMaster");
+    if (e.key === "cmp" && perfect && N >= 10) unlock("cmpMaster");
+  }
+  function daily(score, total) {
+    unlock("dailyFirst");
+    var s = STREAK.current();
+    if (s >= 3) unlock("streak3"); if (s >= 7) unlock("streak7"); if (s >= 30) unlock("streak30");
+    if (score >= total) unlock("dailyPerfect");
+  }
+  function run(ok) { if (ok) { runN++; if (runN >= 10) unlock("run10"); } else runN = 0; }
+  function render() {
+    var box = el("div", ""), got = Object.keys(data.done).filter(function (k) { return info(k); }).length;
+    box.appendChild(el("p", "rec", "🏅 " + t("achCount", { a: got, n: LIST.length })));
+    var g = el("div", "achgrid");
+    LIST.forEach(function (a) {
+      var has = data.done[a[0]], row = el("div", "ach " + (has ? "got" : "locked"));
+      row.appendChild(el("span", "ai", a[1]));
+      var tx = el("div", ""); tx.appendChild(el("div", "at", lang === "ar" ? a[2] : a[4])); tx.appendChild(el("div", "ad", (lang === "ar" ? a[3] : a[5]) + (has ? " · " + has : "")));
+      row.appendChild(tx); g.appendChild(row);
+    });
+    box.appendChild(g); return box;
+  }
+  return { quizDone: quizDone, daily: daily, run: run, render: render };
+})();
 function hintLetter(text) {
   var s = String(text || "").trim();
   if (lang === "ar" && s.indexOf("ال") === 0 && s.length > 3) s = s.slice(2);
@@ -1375,7 +1470,7 @@ function makeQuiz(root, cfg) {
   function start(n) {
     S.N = n; S.qs = shuffle(poolFor().slice()).slice(0, n);
     S.i = 0; S.score = 0; S.missed = []; S.cur = { done: false }; S.mode = "q";
-    S.t0 = Date.now(); S.endAt = null; S.rec = null; S.fx = false; S.p = 0; S.res = []; startTick();
+    S.t0 = Date.now(); S.endAt = null; S.rec = null; S.fx = false; S.ach = false; S.p = 0; S.res = []; startTick();
     renderQ();
   }
 
@@ -1453,7 +1548,7 @@ function makeQuiz(root, cfg) {
       var hinted = !!S.cur.hint;
       S.cur = { done: true, ok: ok, near: !!near, text: text, hint: hinted };
       if (ok) S.score += hinted ? 0.5 : 1; else S.missed.push(d);
-      missMark(cfg.key, d.iso, ok); SFX.play(ok ? "ok" : "bad");
+      missMark(cfg.key, d.iso, ok); SFX.play(ok ? "ok" : "bad"); ACH.run(ok);
       renderQ();
     }
   }
@@ -1467,7 +1562,7 @@ function makeQuiz(root, cfg) {
       M.begin(d, function (res) {
         S.cur = { done: true, ok: res.ok, tap: res.tap, skipped: res.skipped };
         if (res.ok) S.score++; else S.missed.push(d);
-        missMark(cfg.key, d.iso, res.ok); SFX.play(res.ok ? "ok" : "bad");
+        missMark(cfg.key, d.iso, res.ok); SFX.play(res.ok ? "ok" : "bad"); ACH.run(res.ok);
         renderQ();
       });
       var skip = el("button", "btn ghost", t("skip")); skip.type = "button";
@@ -1548,6 +1643,7 @@ function makeQuiz(root, cfg) {
     if (cfg.map) cfg.map.setFull(false);
     if (S.endAt == null) { S.endAt = Date.now(); stopTick(); }
     S.elapsed = S.endAt - S.t0;
+    if (Math.min(S.i, S.N) === S.N && !S.ach && !S.duel) { S.ach = true; ACH.quizDone({ key: cfg.key, g: S.g, N: S.N, full: S.N === poolFor().length, score: S.score, elapsed: S.elapsed }); }
     if (S.duel) {
       if (!S.res[S.p]) S.res[S.p] = { score: S.score, time: S.elapsed };
       if (S.p === 0) { S.mode = "handoff"; renderHandoff(); } else { S.mode = "duelend"; renderDuelEnd(); }
@@ -2221,7 +2317,9 @@ var LB = (function () {
   function boardId(tab) { return tab === "daily" ? "daily-" + dateKey() : tab + "-all"; }
   var mask = document.getElementById("lbmask");
   function close() { mask.hidden = true; mask.textContent = ""; }
-  function open(tab) {
+  var view = "rank";
+  function open(tab, v) {
+    if (v) view = v;
     if (tab) cur = tab;
     mask.hidden = false; mask.textContent = "";
     var sheet = el("div", "lbsheet"); sheet.setAttribute("role", "dialog"); sheet.setAttribute("aria-modal", "true");
@@ -2229,6 +2327,13 @@ var LB = (function () {
     var x = el("button", "lbx", "✕"); x.type = "button"; x.setAttribute("aria-label", t("close")); x.addEventListener("click", close);
     head.appendChild(x); sheet.appendChild(head);
     mask.onclick = function (e) { if (e.target === mask) close(); };
+    var vr = el("div", "chips"); vr.style.margin = "10px 0 4px";
+    [["rank", t("lbRank")], ["ach", t("lbAch")]].forEach(function (x) {
+      var b = el("button", "chip", x[1]); b.type = "button"; b.setAttribute("aria-pressed", view === x[0] ? "true" : "false");
+      b.addEventListener("click", function () { view = x[0]; open(); }); vr.appendChild(b);
+    });
+    sheet.appendChild(vr);
+    if (view === "ach") { sheet.appendChild(ACH.render()); mask.appendChild(sheet); return; }
     if (!enabled()) { sheet.appendChild(el("p", "lbmsg", t("lbOff"))); mask.appendChild(sheet); return; }
     var nr = el("div", "lbname"); var inp = el("input", ""); inp.type = "text"; inp.maxLength = 16; inp.value = name; inp.placeholder = t("lbName"); inp.setAttribute("aria-label", t("lbName"));
     var sv = el("button", "btn", t("lbSave")); sv.type = "button";
@@ -2276,7 +2381,7 @@ var LB = (function () {
     show();
   }
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !mask.hidden) close(); });
-  document.getElementById("lbbtn").addEventListener("click", function () { open(); });
+  document.getElementById("lbbtn").addEventListener("click", function () { open(null, "rank"); });
   setTimeout(flush, 1500);
   return { submit: submit, open: open, enabled: enabled, hasName: function () { return !!name; } };
 })();
@@ -2494,7 +2599,7 @@ var daily = (function () {
     var card = el("div", "qcard");
     card.appendChild(el("p", "qtext", t("dDone")));
     card.appendChild(el("p", "alt", longDate()));
-    STREAK.mark(s.date);
+    STREAK.mark(s.date); ACH.daily(s.score, TOTAL);
     if (fxDay !== s.date) { fxDay = s.date; SFX.play("done"); }
     card.appendChild(el("div", "score", fmtScore(s.score) + " / " + TOTAL));
     var ratio = s.score / TOTAL;
@@ -2538,7 +2643,7 @@ var daily = (function () {
 /* ---------- Comparison quiz: pick, rank 3, borders ---------- */
 var cmp = (function () {
   var root = document.getElementById("quiz-cmp");
-  var S = { mode: "setup", topic: "mix", g: "all", N: 10, qs: [], i: 0, score: 0, wrong: [], cur: { done: false }, used: {} };
+  var S = { mode: "setup", type: "pick", topic: "mix", g: "all", N: 10, qs: [], i: 0, score: 0, wrong: [], cur: { done: false }, used: {} };
   var TOPICS = [["mix", "tpMix"], ["area", "tpArea"], ["pop", "tpPop"], ["year", "tpYear"], ["border", "tpBorder"], ["rank", "tpRank"]];
   var M = {
     area: { val: function (d) { return INFO[d.iso].area; }, fmt: function (d) { return fmtArea(INFO[d.iso].area) + " " + t("kmUnit"); }, big: true },
@@ -2601,7 +2706,81 @@ var cmp = (function () {
     }
     return null;
   }
+  function buildNb() {
+    var subs = pool().filter(function (d) { return d.iso.indexOf("GB-") !== 0 && INFO[d.iso] && INFO[d.iso].nb.length >= 1 && INFO[d.iso].nb.length <= 9; });
+    for (var tries = 0; tries < 60 && subs.length; tries++) {
+      var s = subs[rnd(subs.length)];
+      if (S.used["nb" + s.iso]) continue;
+      S.used["nb" + s.iso] = 1;
+      var tg = DATA.filter(function (z) { return INFO[s.iso].nb.indexOf(z.iso) >= 0; });
+      return { kind: "nb", subject: s, targets: tg, found: [], wrong: 0, msg: "", mark: [s] };
+    }
+    return null;
+  }
+  function matchCountry(txt) {
+    var near = null;
+    for (var i = 0; i < DATA.length; i++) {
+      var r = judge(txt, DATA[i], "c");
+      if (r && r.ok) { if (!r.near) return DATA[i]; if (!near) near = DATA[i]; }
+    }
+    return near;
+  }
+  function finishNb(q, revealed) {
+    var total = q.targets.length, got = q.found.length;
+    var ok = got === total && q.wrong <= 2 && !revealed;
+    var val = ok ? 1 : (got === total ? 0.9 : Math.min(0.9, Math.round(got / total * 10) / 10));
+    S.cur = { done: true, ok: ok, val: val };
+    S.score += val;
+    if (!ok) S.wrong.push(qText(q) + " — " + q.targets.map(nameOf).join("، "));
+    missMark("cmp", q.subject.iso, ok); SFX.play(ok ? "ok" : "bad"); ACH.run(ok);
+    renderQ();
+  }
+  function nbBody(card, q) {
+    var done = S.cur.done;
+    card.appendChild(el("p", "alt", t("nbCount", { n: q.targets.length }) + (q.wrong ? " · " + t("nbWrongT", { w: q.wrong }) : "")));
+    var box = el("div", "copts");
+    q.targets.forEach(function (d) {
+      var f = q.found.indexOf(d) >= 0, b = el("div", "copt" + (f ? " good" : done ? " bad" : ""));
+      if (f || done) { b.appendChild(flagImg(d, "mini")); b.appendChild(el("span", "cn", nameOf(d))); }
+      else { b.appendChild(el("span", "cn", "؟")); b.style.opacity = ".6"; }
+      box.appendChild(b);
+    });
+    card.appendChild(box);
+    var fb = el("p", "fb"); fb.setAttribute("aria-live", "polite"); var row = el("div", "row");
+    if (!done) {
+      var inw = el("div", "nbin"), input = el("input", "ans"); input.type = "text"; input.placeholder = t("nbPh"); input.setAttribute("aria-label", t("nbPh"));
+      input.setAttribute("autocomplete", "off"); input.setAttribute("autocapitalize", "off");
+      var add = el("button", "btn", t("nbAdd")); add.type = "button";
+      function submit() {
+        var txt = input.value.trim(); if (!txt) { input.focus(); return; }
+        var m = matchCountry(txt);
+        if (!m || m === q.subject) { q.msg = t("nbUnknown"); renderQ(); return; }
+        if (q.found.indexOf(m) >= 0) { q.msg = t("nbDup"); renderQ(); return; }
+        if (q.targets.indexOf(m) >= 0) {
+          q.found.push(m); q.msg = "";
+          if (q.found.length === q.targets.length) finishNb(q, false); else { SFX.play("ok"); renderQ(); }
+        } else { q.wrong++; q.msg = ""; SFX.play("bad"); renderQ(); }
+      }
+      add.addEventListener("click", submit);
+      input.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); submit(); } });
+      inw.appendChild(input); inw.appendChild(add); card.appendChild(inw);
+      if (q.msg) { fb.textContent = q.msg; fb.className = "fb bad"; }
+      var rv = el("button", "btn ghost", t("nbReveal")); rv.type = "button";
+      rv.addEventListener("click", function () { finishNb(q, true); });
+      row.appendChild(rv);
+      setTimeout(function () { input.focus(); }, 0);
+    } else {
+      fb.textContent = t("nbFound", { a: q.found.length, n: q.targets.length }) + (S.cur.ok ? " — " + t("cmpRight") : "");
+      fb.className = "fb " + (S.cur.ok ? "good" : "bad");
+      var last = S.i === S.N - 1;
+      var nx = el("button", "btn", last ? t("result") : t("next")); nx.type = "button";
+      nx.addEventListener("click", function () { if (last) { S.i++; S.mode = "end"; renderEnd(); } else { S.i++; S.cur = { done: false }; renderQ(); } });
+      row.appendChild(nx); setTimeout(function () { nx.focus(); }, 0);
+    }
+    card.appendChild(fb); card.appendChild(row);
+  }
   function qText(q) {
+    if (q.kind === "nb") return t("qNb", { name: nameOf(q.subject) });
     if (q.kind === "border") return t("qBorder", { name: nameOf(q.subject) });
     if (q.kind === "rank") return t("qRank" + q.metric.charAt(0).toUpperCase() + q.metric.slice(1));
     return t("q" + q.metric.charAt(0).toUpperCase() + q.metric.slice(1) + q.dir.charAt(0).toUpperCase() + q.dir.slice(1));
@@ -2612,18 +2791,27 @@ var cmp = (function () {
   }
   var tick = 0;
   function stopTick() { if (tick) { clearInterval(tick); tick = 0; } }
-  function recKey(n) { return "cmp-" + S.topic + (S.g === "all" ? "" : "-" + S.g) + "-" + n; }
+  function recKey(n) { return "cmp-" + (S.type === "nb" ? "nb" : S.topic) + (S.g === "all" ? "" : "-" + S.g) + "-" + n; }
 
   function renderSetup() {
     stopTick(); root.textContent = "";
     var card = el("div", "qcard");
-    card.appendChild(el("p", "qtext", t("cmpTopic")));
-    var tr = el("div", "chips"); tr.style.justifyContent = "center"; tr.style.marginBottom = "14px";
-    TOPICS.forEach(function (x) {
-      var b = el("button", "chip", t(x[1])); b.type = "button"; b.setAttribute("aria-pressed", S.topic === x[0] ? "true" : "false");
-      b.addEventListener("click", function () { S.topic = x[0]; renderSetup(); }); tr.appendChild(b);
+    card.appendChild(el("p", "qtext", t("nbType")));
+    var ty = el("div", "chips"); ty.style.justifyContent = "center"; ty.style.marginBottom = "14px";
+    [["pick", t("tyCmp")], ["nb", t("tyNb")]].forEach(function (x) {
+      var b = el("button", "chip", x[1]); b.type = "button"; b.setAttribute("aria-pressed", S.type === x[0] ? "true" : "false");
+      b.addEventListener("click", function () { S.type = x[0]; renderSetup(); }); ty.appendChild(b);
     });
-    card.appendChild(tr);
+    card.appendChild(ty);
+    if (S.type === "pick") {
+      card.appendChild(el("p", "qtext", t("cmpTopic")));
+      var tr = el("div", "chips"); tr.style.justifyContent = "center"; tr.style.marginBottom = "14px";
+      TOPICS.forEach(function (x) {
+        var b = el("button", "chip", t(x[1])); b.type = "button"; b.setAttribute("aria-pressed", S.topic === x[0] ? "true" : "false");
+        b.addEventListener("click", function () { S.topic = x[0]; renderSetup(); }); tr.appendChild(b);
+      });
+      card.appendChild(tr);
+    }
     card.appendChild(el("p", "qtext", t("whichCont")));
     var gr = el("div", "chips"); gr.style.justifyContent = "center"; gr.style.marginBottom = "14px";
     [["all", t("all")], ["F", CONT.F[lang]], ["A", CONT.A[lang]], ["E", CONT.E[lang]], ["N", CONT.N[lang]], ["S", CONT.S[lang]], ["O", CONT.O[lang]]].forEach(function (x) {
@@ -2646,9 +2834,10 @@ var cmp = (function () {
   }
   function start(n) {
     S.used = {}; S.qs = [];
-    for (var i = 0; i < n; i++) { var q = build(); if (!q) { S.used = {}; q = build(); } if (q) S.qs.push(q); }
+    var mk = S.type === "nb" ? buildNb : build;
+    for (var i = 0; i < n; i++) { var q = mk(); if (!q) { S.used = {}; q = mk(); } if (q) S.qs.push(q); }
     if (!S.qs.length) return;
-    S.N = S.qs.length; S.i = 0; S.score = 0; S.wrong = []; S.cur = { done: false }; S.mode = "q"; S.t0 = Date.now(); S.endAt = null; S.rec = null; S.fx = false;
+    S.N = S.qs.length; S.i = 0; S.score = 0; S.wrong = []; S.cur = { done: false }; S.mode = "q"; S.t0 = Date.now(); S.endAt = null; S.rec = null; S.fx = false; S.ach = false;
     stopTick();
     tick = setInterval(function () { var e = root.querySelector(".qtimer"); if (e && S.mode === "q") e.textContent = fmtTime(Date.now() - S.t0); }, 250);
     renderQ();
@@ -2657,7 +2846,8 @@ var cmp = (function () {
     var q = S.qs[S.i];
     S.cur = { done: true, ok: ok, picked: picked };
     if (ok) S.score++;
-    else {
+    ACH.run(ok);
+    if (!ok) {
       var ans = q.kind === "rank" ? q.order.map(nameOf).join(" › ") : nameOf(q.answer);
       S.wrong.push(qText(q) + " — " + ans);
     }
@@ -2676,6 +2866,12 @@ var cmp = (function () {
     var bar = el("div", "bar"), fill = el("i"); fill.style.width = ((S.i + (S.cur.done ? 1 : 0)) / S.N * 100) + "%"; bar.appendChild(fill); root.appendChild(bar);
     var card = el("div", "qcard");
     card.appendChild(el("p", "qtext", qText(q)));
+    if (q.kind === "nb") {
+      nbBody(card, q);
+      var endn = el("button", "linkbtn", t("endNow")); endn.type = "button";
+      endn.addEventListener("click", function () { if (S.cur.done) S.i++; S.mode = "end"; renderEnd(); });
+      card.appendChild(endn); root.appendChild(card); return;
+    }
     var box = el("div", "copts");
     var picked = S.cur.picked || [];
     q.items.forEach(function (d) {
@@ -2737,6 +2933,7 @@ var cmp = (function () {
     var ratio = answered ? S.score / answered : 0;
     card.appendChild(el("p", "", ratio === 1 && answered ? t("perfect") : ratio >= 0.8 ? t("great") : ratio >= 0.5 ? t("good") : t("low")));
     card.appendChild(el("p", "", t("time") + ": " + fmtTime(elapsed, true)));
+    if (answered === S.N && !S.ach) { S.ach = true; ACH.quizDone({ key: S.type === "nb" ? "nb" : "cmp", g: S.g, N: S.N, full: false, score: S.score, elapsed: elapsed }); }
     if (answered === S.N) {
       if (!S.rec) {
         var rk = recKey(S.N), prev = recGet(rk), kind = "none";
