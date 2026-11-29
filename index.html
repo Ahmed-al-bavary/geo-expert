@@ -128,6 +128,26 @@ main { max-width: 1100px; margin: 0 auto; position: relative; }
 @keyframes pop { 0% { transform: scale(.9); opacity: .4; } 60% { transform: scale(1.06); } 100% { transform: none; opacity: 1; } }
 @keyframes shake { 20% { transform: translateX(-6px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(3px); } }
 @media (prefers-reduced-motion: reduce) { .qin, .fb.good, .fb.bad, .rbadge, .ring .rfg, .achtoast { animation: none !important; } }
+
+.card { border-top: 4px solid var(--cc, var(--line)); }
+[data-c="F"] { --cc: #E08A2E; } [data-c="A"] { --cc: #D9506B; } [data-c="E"] { --cc: #4F86E0; }
+[data-c="N"] { --cc: #3FAE72; } [data-c="S"] { --cc: #A468DB; } [data-c="O"] { --cc: #26AFBF; }
+.card .cont { color: var(--ink); background: color-mix(in srgb, var(--cc, var(--gold)) 22%, transparent); border: 1px solid color-mix(in srgb, var(--cc, var(--gold)) 55%, transparent); }
+.chip.cdot::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--cc); margin-inline-end: 7px; }
+.chip.cdot[aria-pressed="true"]::before { box-shadow: 0 0 0 2px var(--accent-ink); }
+.empty { display: flex; flex-direction: column; align-items: center; gap: 6px; grid-column: 1 / -1; }
+.empty svg { width: 48px; height: 48px; fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 6px; }
+.empty b { color: var(--ink); }
+.hstat { display: flex; align-items: center; justify-content: center; gap: 4px; }
+.hstat svg { width: 17px; height: 17px; flex: none; fill: none; stroke: var(--gold); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.chip:focus-visible, .tab:focus-visible, .btn:focus-visible, .opt:focus-visible, .say:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+#splash { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: var(--bg); animation: splashout .45s ease 1.1s forwards; }
+#splash .sp-in { display: flex; flex-direction: column; align-items: center; gap: 10px; animation: splashin .6s ease-out; }
+#splash b { font-family: var(--font-display); font-size: 1.7rem; letter-spacing: .01em; }
+#splash span { color: var(--muted); font-size: .9rem; }
+@keyframes splashin { from { opacity: 0; transform: scale(.9) translateY(8px); } }
+@keyframes splashout { to { opacity: 0; visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) { #splash { animation: splashout .01s 0.4s forwards; } #splash .sp-in { animation: none; } }
 .achgrp { margin-top: 12px; }
 .achgrp > summary { cursor: pointer; font-weight: 700; padding: 10px 12px; border-radius: 12px; background: var(--surface2); border: 1px solid var(--line); list-style: none; }
 .achgrp > summary::-webkit-details-marker { display: none; }
@@ -345,6 +365,7 @@ body.mapfs .tabs { display: none; }
     <path d="M-44-44L-31-31M44-44L31-31M-44 44L-31 31M44 44L31 31" stroke-width=".6"/>
   </g>
 </svg></div>
+<div id="splash" aria-hidden="true"><div class="sp-in"><svg viewBox="0 0 48 48" width="84" height="84"><rect width="48" height="48" rx="12" fill="var(--accent)"/><g fill="none" stroke="var(--accent-ink)" stroke-width="2" stroke-linecap="round"><circle cx="22" cy="26" r="13"/><ellipse cx="22" cy="26" rx="5.5" ry="13"/><path d="M9 26h26M11.5 18.5h21M11.5 33.5h21"/></g><path d="M35 7c-4 0-7 3-7 7 0 5 7 12 7 12s7-7 7-12c0-4-3-7-7-7z" fill="var(--accent-ink)"/><circle cx="35" cy="14" r="2.6" fill="var(--accent)"/></svg><b>Geo Expert</b><span data-i18n="splashTag"></span></div></div>
 <main>
   <div class="top">
     <div>
@@ -352,7 +373,7 @@ body.mapfs .tabs { display: none; }
         <svg class="logo" viewBox="0 0 48 48" role="img" aria-label="Geo Expert"><rect width="48" height="48" rx="12" fill="var(--accent)"/><g fill="none" stroke="var(--accent-ink)" stroke-width="2" stroke-linecap="round"><circle cx="22" cy="26" r="13"/><ellipse cx="22" cy="26" rx="5.5" ry="13"/><path d="M9 26h26M11.5 18.5h21M11.5 33.5h21"/></g><path d="M35 7c-4 0-7 3-7 7 0 5 7 12 7 12s7-7 7-12c0-4-3-7-7-7z" fill="var(--accent-ink)"/><circle cx="35" cy="14" r="2.6" fill="var(--accent)"/></svg>
         <h1 data-i18n="h1">Geo Expert</h1>
       </div>
-      <p class="sub" data-i18n="sub">معلومات الدول، واختبار للأعلام، واختبار للعواصم.</p>
+      <p class="sub" data-i18n="sub">تعلّم جغرافيا العالم وتحدَّ نفسك كل يوم</p>
     </div>
     <div class="tools">
       <button class="themebtn" id="lbbtn" type="button"><svg viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20h7M10 17h4"/></svg></button>
@@ -608,7 +629,7 @@ try { var sv = localStorage.getItem("lang"); if (sv === "en" || sv === "ar") lan
 
 var STR = {
   ar: {
-    h1: "Geo Expert", sub: "معلومات الدول، واختبار للأعلام، واختبار للعواصم.",
+    h1: "Geo Expert", sub: "تعلّم جغرافيا العالم وتحدَّ نفسك كل يوم",
     themeDark: "الوضع الداكن", themeLight: "الوضع الفاتح", themeAuto: "الوضع التلقائي (حسب الهاتف)",
     lbTitle: "الترتيب العالمي", lbDaily: "اليوم", lbFlags: "الأعلام", lbCaps: "العواصم", lbMapB: "الخريطة",
     lbName: "اسمك في الترتيب", lbSave: "حفظ", lbNameShort: "اكتب اسماً من حرفين على الأقل", lbLoading: "جارٍ التحميل…",
@@ -631,6 +652,7 @@ var STR = {
     hWelcome: "اختر تحدياً", hdFlags: "خمّن الدولة من علمها", hdCaps: "اكتب عاصمة كل دولة", hdMap: "المس مكان الدولة على الخريطة", hdMapRev: "تعرّف على الدولة من شكلها", hdCmp: "قارن بين الدول واكتب جيرانها", hdLm: "في أي دولة يقع هذا المعلم؟",
     hdDailyDone: "أكملت تحدي اليوم: {s} / {n}", hdDailyTodo: "تحدٍّ جديد كل يوم · 30 نقطة", hBest: "أفضل نتيجة: {p}%", hNone: "لم تلعب بعد", hStreak: "{n} يوماً متتالياً", hAch: "{a} / {n} إنجاز",
     rsScore: "النقاط", rsWrong: "الأخطاء", rsTime: "الزمن", rsBadges: "إنجازات جديدة", rsMiss: "راجع أخطائي",
+    emptyHint: "جرّب اسماً آخر أو غيّر القارة.", splashTag: "تعلّم جغرافيا العالم",
     navCmp: "مقارنة", cmpTopic: "اختر نوع الأسئلة", tpMix: "مزيج", tpArea: "المساحة", tpPop: "السكان", tpYear: "الاستقلال", tpBorder: "الحدود", tpRank: "ترتيب 3 دول",
     qAreaMax: "أي دولة هي الأكبر مساحة؟", qAreaMin: "أي دولة هي الأصغر مساحة؟", qPopMax: "أي دولة هي الأكثر سكاناً؟", qPopMin: "أي دولة هي الأقل سكاناً؟",
     qYearMin: "أي دولة نالت استقلالها أولاً (الأقدم)؟", qYearMax: "أي دولة نالت استقلالها أخيراً (الأحدث)؟", qBorder: "أي من هذه الدول تحدّ {name} براً؟",
@@ -671,7 +693,7 @@ var STR = {
     recScore: "رقم قياسي جديد! حققت أفضل نتيجة لك في هذا الاختبار", recTime: "رقم قياسي جديد! نفس أفضل نتيجة لكن بوقت أسرع"
   },
   en: {
-    h1: "Geo Expert", sub: "Facts about countries, a flag quiz and a capitals quiz.",
+    h1: "Geo Expert", sub: "Learn world geography and challenge yourself every day",
     themeDark: "Dark mode", themeLight: "Light mode", themeAuto: "Automatic (follows phone)",
     lbTitle: "Global ranking", lbDaily: "Today", lbFlags: "Flags", lbCaps: "Capitals", lbMapB: "Map",
     lbName: "Your name on the board", lbSave: "Save", lbNameShort: "Enter a name of at least 2 characters", lbLoading: "Loading…",
@@ -694,6 +716,7 @@ var STR = {
     hWelcome: "Pick a challenge", hdFlags: "Guess the country from its flag", hdCaps: "Type each country's capital", hdMap: "Tap the country on the map", hdMapRev: "Recognise a country by its shape", hdCmp: "Compare countries and name neighbours", hdLm: "Which country has this landmark?",
     hdDailyDone: "You finished today's challenge: {s} / {n}", hdDailyTodo: "A new challenge every day · 30 points", hBest: "Best: {p}%", hNone: "Not played yet", hStreak: "{n}-day streak", hAch: "{a} / {n} badges",
     rsScore: "Score", rsWrong: "Mistakes", rsTime: "Time", rsBadges: "New badges", rsMiss: "Review my mistakes",
+    emptyHint: "Try another name or change the continent.", splashTag: "Learn the world's geography",
     navCmp: "Compare", cmpTopic: "Choose the question type", tpMix: "Mixed", tpArea: "Area", tpPop: "Population", tpYear: "Independence", tpBorder: "Borders", tpRank: "Rank 3 countries",
     qAreaMax: "Which country has the largest area?", qAreaMin: "Which country has the smallest area?", qPopMax: "Which country has the most people?", qPopMin: "Which country has the fewest people?",
     qYearMin: "Which country became independent first (the oldest)?", qYearMax: "Which country became independent most recently?", qBorder: "Which of these countries shares a land border with {name}?",
@@ -1215,6 +1238,7 @@ function buildChips() {
   [["all", t("all")], ["F", CONT.F[lang]], ["A", CONT.A[lang]], ["E", CONT.E[lang]], ["N", CONT.N[lang]], ["S", CONT.S[lang]], ["O", CONT.O[lang]]].forEach(function (x) {
     var b = el("button", "chip", x[1]);
     b.type = "button"; b.dataset.c = x[0];
+    if (x[0] !== "all") b.classList.add("cdot");
     b.setAttribute("aria-pressed", x[0] === state.c ? "true" : "false");
     b.addEventListener("click", function () {
       state.c = x[0];
@@ -1274,10 +1298,10 @@ function render() {
   });
   gridEl.textContent = "";
   countEl.textContent = t("count", { n: list.length, m: DATA.length });
-  if (!list.length) { gridEl.appendChild(el("div", "empty", t("empty"))); return; }
+  if (!list.length) { var em = el("div", "empty"); em.appendChild(svgIcon("search")); em.appendChild(el("b", "", t("empty"))); em.appendChild(el("span", "", t("emptyHint"))); gridEl.appendChild(em); return; }
   var frag = document.createDocumentFragment();
   list.forEach(function (d) {
-    var card = el("article", "card");
+    var card = el("article", "card"); card.dataset.c = d.c;
     var head = el("div", "head");
     var title = el("div", "title");
     var fw = el("div", "flag"); fw.appendChild(flagImg(d, "", true)); title.appendChild(fw);
@@ -3311,6 +3335,7 @@ var ICON = {
   flags: "M6 21V4M6 5h11l-2 4 2 4H6", caps: "M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11zM12 7.6a2.4 2.4 0 1 0 0 4.8 2.4 2.4 0 0 0 0-4.8z",
   map: "M3 6.5l6-2.5 6 2.5 6-2.5v13.5l-6 2.5-6-2.5-6 2.5zM9 4v13.5M15 6.5V20", maprev: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9S14.6 18.4 12 21c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z",
   cmp: "M12 4v16M7 20h10M5 7h14M5 7l-2.5 6a3 3 0 0 0 5 0zM19 7l-2.5 6a3 3 0 0 0 5 0z", lm: "M3 20h18M5 20V10M19 20V10M9 20v-6h6v6M3 10l9-6 9 6",
+  flame: "M12 3c1 3 4 4.5 4 9a4 4 0 0 1-8 0c0-1.6.6-2.6 1.4-3.6C10 9.6 11.4 8 12 3zM12 21a2.5 2.5 0 0 1-2.5-2.5c0-1.4 1.2-2 2.5-3.5 1.3 1.5 2.5 2.1 2.5 3.5A2.5 2.5 0 0 1 12 21z", medal: "M8 3h8l-2 6H10zM12 21a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM12 13.5l.9 1.8 2 .3-1.4 1.4.3 2-1.8-.9-1.8.9.3-2-1.4-1.4 2-.3z", search: "M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM21 21l-4.5-4.5M8.5 11h5",
   daily: "M4 8a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM8 3v4M16 3v4M4 11h16M12 13.2l1.1 2.2 2.4.3-1.8 1.7.5 2.4-2.2-1.2-2.2 1.2.5-2.4-1.8-1.7 2.4-.3z"
 };
 function svgIcon(k) { var d = document.createElement("div"); d.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + ICON[k] + '"/></svg>'; return d.firstChild; }
@@ -3342,8 +3367,8 @@ function renderHome() {
   tx.appendChild(el("span", "", done ? t("hdDailyDone", { s: fmtScore(dd.score || 0), n: 30 }) : t("hdDailyTodo")));
   db.appendChild(tx); db.addEventListener("click", function () { showPanel("daily"); }); box.appendChild(db);
   var st = el("div", "hstats"), ac = ACH.count();
-  st.appendChild(el("div", "hstat", "🔥 " + t("hStreak", { n: STREAK.current() })));
-  st.appendChild(el("div", "hstat", "🏅 " + t("hAch", { a: ac.a, n: ac.n })));
+  var s1 = el("div", "hstat"); s1.appendChild(svgIcon("flame")); s1.appendChild(document.createTextNode(" " + t("hStreak", { n: STREAK.current() }))); st.appendChild(s1);
+  var s2 = el("div", "hstat"); s2.appendChild(svgIcon("medal")); s2.appendChild(document.createTextNode(" " + t("hAch", { a: ac.a, n: ac.n }))); st.appendChild(s2);
   box.appendChild(st);
   box.appendChild(el("p", "hlabel", t("hWelcome")));
   var g = el("div", "hcards");
@@ -3364,6 +3389,7 @@ function renderAch() { var b = document.getElementById("achbox"); b.textContent 
   bb.addEventListener("click", function () { showPanel("home"); }); bar.appendChild(bb);
   var sec = document.getElementById("p-" + p); sec.insertBefore(bar, sec.firstChild);
 });
+setTimeout(function () { var s = document.getElementById("splash"); if (s && s.parentNode) s.parentNode.removeChild(s); }, 1800);
 applyLang();
 </script>
 <script>
