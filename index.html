@@ -148,6 +148,15 @@ main { max-width: 1100px; margin: 0 auto; position: relative; }
 @keyframes splashin { from { opacity: 0; transform: scale(.9) translateY(8px); } }
 @keyframes splashout { to { opacity: 0; visibility: hidden; } }
 @media (prefers-reduced-motion: reduce) { #splash { animation: splashout .01s 0.4s forwards; } #splash .sp-in { animation: none; } }
+.qtimer.low { color: #E5484D; font-weight: 700; }
+.factcard { margin-top: 12px; background: var(--surface); border: 1px solid var(--line); border-inline-start: 4px solid var(--gold); border-radius: 18px; padding: 14px 16px; box-shadow: var(--shadow); }
+.factt { display: flex; align-items: center; gap: 8px; color: var(--gold); }
+.factt svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.factt b { font-size: .95rem; }
+.factflag { margin-inline-start: auto; display: inline-flex; }
+.factx { margin: 8px 0 8px; line-height: 1.7; }
+.factbtn { cursor: pointer; border: 0; background: var(--accent-soft); color: var(--gold); font-weight: 600; font-size: .82rem; border-radius: 999px; padding: 6px 14px; }
+.factbtn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .achgrp { margin-top: 12px; }
 .achgrp > summary { cursor: pointer; font-weight: 700; padding: 10px 12px; border-radius: 12px; background: var(--surface2); border: 1px solid var(--line); list-style: none; }
 .achgrp > summary::-webkit-details-marker { display: none; }
@@ -653,6 +662,10 @@ var STR = {
     hdDailyDone: "أكملت تحدي اليوم: {s} / {n}", hdDailyTodo: "تحدٍّ جديد كل يوم · 30 نقطة", hBest: "أفضل نتيجة: {p}%", hNone: "لم تلعب بعد", hStreak: "{n} يوماً متتالياً", hAch: "{a} / {n} إنجاز",
     rsScore: "النقاط", rsWrong: "الأخطاء", rsTime: "الزمن", rsBadges: "إنجازات جديدة", rsMiss: "راجع أخطائي",
     emptyHint: "جرّب اسماً آخر أو غيّر القارة.", splashTag: "تعلّم جغرافيا العالم",
+    rtLbl: "نوع الجولة", rtNorm: "عادية", rtSd: "موت مفاجئ", rtTa: "ضد الساعة", rtSdInfo: "تجيب حتى أول خطأ. لا تتكرر دولة، وإن أنهيتها كلها فزت.", rtTaInfo: "60 ثانية. كل خطأ يخصم 3 ثوانٍ، والتخطّي بلا خصم.",
+    sdStreak: "المتتالية: {n}", sdLeft: "المتبقي: {n}", taCorrect: "الصحيح: {n}", taWrong: "الأخطاء: {n}", sdTitle: "نتيجة الموت المفاجئ", taTitle: "نتيجة ضد الساعة", sdSub: "من {n} دولة", taSub: "إجابة صحيحة",
+    sdAll: "أنهيت كل الدول بلا خطأ! 🛡️", sdOver: "انتهت الجولة بخطأ.", taOver: "انتهى الوقت!", rsAcc: "الدقة", rsStreak: "المتتالية", rsRight: "الصحيح", prevOk: "✓ صحيحة", prevBad: "✗ الإجابة: {a}", sdLost: "أخطأت في: {a}", rtBest: "أفضل نتيجة: {s}",
+    factTitle: "هل تعلم؟", factMore: "معلومة أخرى",
     navCmp: "مقارنة", cmpTopic: "اختر نوع الأسئلة", tpMix: "مزيج", tpArea: "المساحة", tpPop: "السكان", tpYear: "الاستقلال", tpBorder: "الحدود", tpRank: "ترتيب 3 دول",
     qAreaMax: "أي دولة هي الأكبر مساحة؟", qAreaMin: "أي دولة هي الأصغر مساحة؟", qPopMax: "أي دولة هي الأكثر سكاناً؟", qPopMin: "أي دولة هي الأقل سكاناً؟",
     qYearMin: "أي دولة نالت استقلالها أولاً (الأقدم)؟", qYearMax: "أي دولة نالت استقلالها أخيراً (الأحدث)؟", qBorder: "أي من هذه الدول تحدّ {name} براً؟",
@@ -717,6 +730,10 @@ var STR = {
     hdDailyDone: "You finished today's challenge: {s} / {n}", hdDailyTodo: "A new challenge every day · 30 points", hBest: "Best: {p}%", hNone: "Not played yet", hStreak: "{n}-day streak", hAch: "{a} / {n} badges",
     rsScore: "Score", rsWrong: "Mistakes", rsTime: "Time", rsBadges: "New badges", rsMiss: "Review my mistakes",
     emptyHint: "Try another name or change the continent.", splashTag: "Learn the world's geography",
+    rtLbl: "Round type", rtNorm: "Normal", rtSd: "Sudden death", rtTa: "Time attack", rtSdInfo: "Answer until your first mistake. No country repeats; clear them all and you win.", rtTaInfo: "60 seconds. Each mistake costs 3 seconds; skipping is free.",
+    sdStreak: "Streak: {n}", sdLeft: "Left: {n}", taCorrect: "Correct: {n}", taWrong: "Mistakes: {n}", sdTitle: "Sudden death result", taTitle: "Time attack result", sdSub: "of {n} countries", taSub: "correct answers",
+    sdAll: "You cleared every country with no mistakes! 🛡️", sdOver: "The round ended on a mistake.", taOver: "Time's up!", rsAcc: "Accuracy", rsStreak: "Streak", rsRight: "Correct", prevOk: "✓ Correct", prevBad: "✗ Answer: {a}", sdLost: "You missed: {a}", rtBest: "Best: {s}",
+    factTitle: "Did you know?", factMore: "Another fact",
     navCmp: "Compare", cmpTopic: "Choose the question type", tpMix: "Mixed", tpArea: "Area", tpPop: "Population", tpYear: "Independence", tpBorder: "Borders", tpRank: "Rank 3 countries",
     qAreaMax: "Which country has the largest area?", qAreaMin: "Which country has the smallest area?", qPopMax: "Which country has the most people?", qPopMin: "Which country has the fewest people?",
     qYearMin: "Which country became independent first (the oldest)?", qYearMax: "Which country became independent most recently?", qBorder: "Which of these countries shares a land border with {name}?",
@@ -1451,7 +1468,20 @@ var ACH = (function () {
     LIST.push(["leg-" + k[0], "👑", k[6], "أنهِ اختبار كل دول العالم في «" + k[4] + "» دون أي خطأ", k[7], "Finish the all-countries quiz in " + k[5] + " with no mistakes at all"]);
     GROUP["leg-" + k[0]] = "leg";
   });
-  LIST.push(["king", "🤴", "ملك الجغرافيا", "أكمل جميع الإنجازات الـ59 الأخرى — لقب لا يناله إلا الأسطورة الحقيقية", "King of Geography", "Complete all the other 59 achievements — a title only a true legend can earn"]);
+  [["flags", "🏁", "الأعلام", "flags"], ["caps", "🏛️", "العواصم", "capitals"]].forEach(function (k) {
+    [25, 50, 100].forEach(function (n) {
+      LIST.push(["sd" + n + "-" + k[0], "🎯", "سلسلة " + n + " في " + k[2], "أجب عن " + n + " دولة متتالية في الموت المفاجئ (" + k[2] + ")", n + "-streak in " + k[3], "Answer " + n + " countries in a row in sudden death (" + k[3] + ")"]);
+      GROUP["sd" + n + "-" + k[0]] = k[0];
+    });
+    [25, 40].forEach(function (n) {
+      LIST.push(["ta" + n + "-" + k[0], "⏳", n + " في الدقيقة — " + k[2], "أجب عن " + n + " سؤالاً صحيحاً خلال دقيقة في «ضد الساعة» (" + k[2] + ")", n + " in a minute — " + k[3], "Get " + n + " correct answers in one minute in time attack (" + k[3] + ")"]);
+      GROUP["ta" + n + "-" + k[0]] = k[0];
+    });
+    LIST.push(["surv-" + k[0], "🛡️", "الناجي الأخير في " + k[2], "أنهِ الموت المفاجئ لكل دول العالم (" + k[2] + ") بلا خطأ واحد", "Last survivor — " + k[3], "Clear sudden death for every country (" + k[3] + ") with no mistakes"]);
+    GROUP["surv-" + k[0]] = "leg";
+  });
+  var kn = LIST.length;
+  LIST.push(["king", "🤴", "ملك الجغرافيا", "أكمل جميع الإنجازات الـ" + kn + " الأخرى — لقب لا يناله إلا الأسطورة الحقيقية", "King of Geography", "Complete all the other " + kn + " achievements — a title only a true legend can earn"]);
   GROUP.king = "king";
   var fresh = [];
   var data = { done: {}, played: {} }, runN = 0;
@@ -1472,7 +1502,7 @@ var ACH = (function () {
   function unlock(id) {
     if (!id || data.done[id]) return;
     data.done[id] = todayKey(); save(); fresh.push(id);
-    var a = info(id); if (a) { var big = id.indexOf("leg-") === 0 || id === "king"; toast(a, big); SFX.play("record"); if (big) setTimeout(function () { SFX.play("record"); }, 450); if (id === "king") setTimeout(function () { SFX.play("record"); }, 900); }
+    var a = info(id); if (a) { var big = id.indexOf("leg-") === 0 || id.indexOf("surv-") === 0 || id === "king"; toast(a, big); SFX.play("record"); if (big) setTimeout(function () { SFX.play("record"); }, 450); if (id === "king") setTimeout(function () { SFX.play("record"); }, 900); }
     if (id !== "king" && LIST.every(function (x) { return x[0] === "king" || data.done[x[0]]; })) unlock("king");
   }
   function quizDone(e) {
@@ -1497,6 +1527,14 @@ var ACH = (function () {
     var s = STREAK.current();
     if (s >= 3) unlock("streak3"); if (s >= 7) unlock("streak7"); if (s >= 30) unlock("streak30");
     if (score >= total) unlock("dailyPerfect");
+  }
+  function special(e) {
+    if (e.rt === "sd") {
+      [25, 50, 100].forEach(function (n) { if (e.score >= n) unlock("sd" + n + "-" + e.key); });
+      if (e.g === "all" && e.full) unlock("surv-" + e.key);
+    } else if (e.rt === "ta") {
+      [25, 40].forEach(function (n) { if (e.score >= n) unlock("ta" + n + "-" + e.key); });
+    }
   }
   function run(ok) { if (ok) { runN++; if (runN >= 10) unlock("run10"); } else runN = 0; }
   function row(a) {
@@ -1527,7 +1565,7 @@ var ACH = (function () {
     });
     return box;
   }
-  return { take: function () { var f = fresh; fresh = []; return f.filter(function (i) { return i !== "king" || true; }).map(function (i) { var a = info(i); return a ? { e: a[1], ar: a[2], en: a[4] } : null; }).filter(Boolean); }, quizDone: quizDone, daily: daily, run: run, render: render, count: function () { return { a: Object.keys(data.done).filter(function (k) { return info(k); }).length, n: LIST.length }; } };
+  return { special: special, take: function () { var f = fresh; fresh = []; return f.filter(function (i) { return i !== "king" || true; }).map(function (i) { var a = info(i); return a ? { e: a[1], ar: a[2], en: a[4] } : null; }).filter(Boolean); }, quizDone: quizDone, daily: daily, run: run, render: render, count: function () { return { a: Object.keys(data.done).filter(function (k) { return info(k); }).length, n: LIST.length }; } };
 })();
 function hintLetter(text) {
   var s = String(text || "").trim();
@@ -1561,7 +1599,7 @@ function resultHead(card, score, answered, elapsed, wrongN, fresh) {
   }
 }
 function makeQuiz(root, cfg) {
-  var S = { mode: "setup", g: "all", N: 0, qs: [], i: 0, score: 0, missed: [], cur: { done: false }, duel: false, names: ["", ""], p: 0, res: [] };
+  var S = { rt: "norm", sel: "norm", wrongN: 0, mode: "setup", g: "all", N: 0, qs: [], i: 0, score: 0, missed: [], cur: { done: false }, duel: false, names: ["", ""], p: 0, res: [] };
   function pname(i) { return (S.names[i] || "").trim() || t("player", { n: i + 1 }); }
 
   function poolFor() {
@@ -1585,6 +1623,17 @@ function makeQuiz(root, cfg) {
       modeRow.appendChild(mb);
     });
     card.appendChild(modeRow);
+    if (cfg.modes && !S.duel) {
+      card.appendChild(el("p", "setlbl", t("rtLbl")));
+      var rtRow = el("div", "chips"); rtRow.style.justifyContent = "center";
+      [["norm", t("rtNorm")], ["sd", t("rtSd")], ["ta", t("rtTa")]].forEach(function (x) {
+        var rb = el("button", "chip", x[1]); rb.type = "button"; rb.setAttribute("aria-pressed", S.sel === x[0] ? "true" : "false");
+        rb.addEventListener("click", function () { S.sel = x[0]; renderSetup(); }); rtRow.appendChild(rb);
+      });
+      card.appendChild(rtRow);
+      if (S.sel !== "norm") card.appendChild(el("p", "alt", t(S.sel === "sd" ? "rtSdInfo" : "rtTaInfo")));
+    }
+    if (S.duel && S.sel !== "norm") S.sel = "norm";
     if (S.duel) {
       var names = el("div", "names");
       [0, 1].forEach(function (k) {
@@ -1608,7 +1657,8 @@ function makeQuiz(root, cfg) {
     card.appendChild(grow);
     var gpool = poolFor();
     if (S.g === "miss") card.appendChild(el("p", "lbnote", t("missInfo")));
-    card.appendChild(el("p", "setlbl", t("howMany")));
+    var special = !!(cfg.modes && !S.duel && S.sel !== "norm");
+    if (!special) card.appendChild(el("p", "setlbl", t("howMany")));
     var opts = el("div", "chips"); opts.style.justifyContent = "center";
     var sizes = [10, 20, gpool.length].filter(function (n, i, a) { return n <= gpool.length && a.indexOf(n) === i; });
     if (sizes.length && sizes.indexOf(S.pick) < 0) S.pick = sizes[0];
@@ -1618,14 +1668,20 @@ function makeQuiz(root, cfg) {
       b.addEventListener("click", function () { S.pick = n; renderSetup(); });
       opts.appendChild(b);
     });
-    card.appendChild(opts);
-    if (sizes.length) { var go = el("button", "btn startbtn", t("startBtn")); go.type = "button"; go.addEventListener("click", function () { start(S.pick); }); card.appendChild(go); }
+    if (!special) card.appendChild(opts);
+    if (special) {
+      if (gpool.length) {
+        var go0 = el("button", "btn startbtn", t("startBtn")); go0.type = "button"; go0.addEventListener("click", function () { startSpecial(S.sel); }); card.appendChild(go0);
+        var rr0 = recGet(cfg.key + "-" + S.sel + "-" + S.g);
+        if (rr0) card.appendChild(el("p", "rec", t("rtBest", { s: fmtScore(rr0.score) + (S.sel === "sd" ? " — " + fmtTime(rr0.time, true) : "") })));
+      }
+    } else if (sizes.length) { var go = el("button", "btn startbtn", t("startBtn")); go.type = "button"; go.addEventListener("click", function () { start(S.pick); }); card.appendChild(go); }
     var recLines = [];
     sizes.forEach(function (n, idx) {
       var r = recGet(recKey(n));
       if (r) recLines.push((n === gpool.length ? t("allN", { n: n }) : nCount(n)) + ": " + fmtScore(r.score) + " / " + n + " — " + fmtTime(r.time, true));
     });
-    if (recLines.length && !S.duel && S.g !== "miss") {
+    if (recLines.length && !S.duel && S.g !== "miss" && !special) {
       card.appendChild(el("p", "misshead", t("yourBest")));
       var rul = el("ul", "miss");
       recLines.forEach(function (l) { rul.appendChild(el("li", "", l)); });
@@ -1639,13 +1695,32 @@ function makeQuiz(root, cfg) {
   function startTick() {
     stopTick();
     tick = setInterval(function () {
+      if (S.rt === "ta" && S.mode === "q") { taTick(); return; }
       var es = root.querySelectorAll(".qtimer"), e = es[0];
       for (var ei = 1; ei < es.length; ei++) es[ei].textContent = fmtTime(Date.now() - S.t0);
       if (e && S.mode === "q") e.textContent = fmtTime(Date.now() - S.t0);
     }, 250);
   }
 
+  function startSpecial(rt) {
+    S.rt = rt; S.qs = shuffle(poolFor().slice()); S.N = S.qs.length;
+    S.i = 0; S.score = 0; S.missed = []; S.wrongN = 0; S.cur = { done: false }; S.mode = "q"; S.prevMsg = ""; S.prevOk = true;
+    S.t0 = Date.now(); S.deadline = S.t0 + 60000; S.endAt = null; S.rec = null; S.fx = false; S.ach = false; S.fresh = []; S.p = 0; S.res = [];
+    startTick(); renderQ();
+  }
+  function taTick() {
+    var rem = S.deadline - Date.now();
+    if (rem <= 0) { S.mode = "end"; renderEnd(); return; }
+    var tm = root.querySelector(".qtimer"); if (tm) { tm.textContent = Math.ceil(rem / 1000) + "s"; tm.classList.toggle("low", rem <= 10000); }
+    var bi = root.querySelector(".bar i"); if (bi) bi.style.width = (rem / 600) + "%";
+  }
+  function taNext(ok, d) {
+    S.prevOk = ok; S.prevMsg = ok ? t("prevOk") : t("prevBad", { a: cfg.answerText(d) }) + (S.cur.text !== null ? " · −3" : "");
+    S.i++; S.cur = { done: false };
+    if (S.i >= S.N || S.deadline - Date.now() <= 0) { S.mode = "end"; renderEnd(); } else renderQ();
+  }
   function start(n) {
+    S.rt = "norm";
     S.N = n; S.qs = shuffle(poolFor().slice()).slice(0, n);
     S.i = 0; S.score = 0; S.missed = []; S.cur = { done: false }; S.mode = "q";
     S.t0 = Date.now(); S.endAt = null; S.rec = null; S.fx = false; S.ach = false; S.fresh = []; S.p = 0; S.res = []; startTick();
@@ -1658,12 +1733,22 @@ function makeQuiz(root, cfg) {
     if (S.duel) root.appendChild(el("div", "pname", pname(S.p)));
     var d = S.qs[S.i];
     var top = el("div", "qtop");
-    top.appendChild(el("span", "", t("qOf", { i: S.i + 1, n: S.N })));
-    top.appendChild(el("span", "qtimer", fmtTime(Date.now() - S.t0)));
-    top.appendChild(el("span", "", t("points") + ": " + fmtScore(S.score) + " / " + S.N));
+    if (S.rt === "sd") {
+      top.appendChild(el("span", "", t("sdStreak", { n: S.score })));
+      top.appendChild(el("span", "qtimer", fmtTime(Date.now() - S.t0)));
+      top.appendChild(el("span", "", t("sdLeft", { n: S.N - S.i - (S.cur.done ? 1 : 0) })));
+    } else if (S.rt === "ta") {
+      top.appendChild(el("span", "", t("taCorrect", { n: S.score })));
+      top.appendChild(el("span", "qtimer", Math.max(0, Math.ceil((S.deadline - Date.now()) / 1000)) + "s"));
+      top.appendChild(el("span", "", t("taWrong", { n: S.wrongN })));
+    } else {
+      top.appendChild(el("span", "", t("qOf", { i: S.i + 1, n: S.N })));
+      top.appendChild(el("span", "qtimer", fmtTime(Date.now() - S.t0)));
+      top.appendChild(el("span", "", t("points") + ": " + fmtScore(S.score) + " / " + S.N));
+    }
     root.appendChild(top);
     var bar = el("div", "bar"), fill = el("i");
-    fill.style.width = ((S.i + (S.cur.done ? 1 : 0)) / S.N * 100) + "%";
+    fill.style.width = S.rt === "ta" ? Math.max(0, (S.deadline - Date.now()) / 600) + "%" : ((S.i + (S.cur.done ? 1 : 0)) / S.N * 100) + "%";
     bar.appendChild(fill);
     root.appendChild(bar);
 
@@ -1675,6 +1760,7 @@ function makeQuiz(root, cfg) {
     input.type = "text"; input.setAttribute("dir", "auto");
     input.setAttribute("autocomplete", "off"); input.setAttribute("autocapitalize", "off"); input.setAttribute("spellcheck", "false");
     input.placeholder = t("answerPh"); input.setAttribute("aria-label", t("answerPh"));
+    if (S.rt === "ta" && S.prevMsg) card.appendChild(el("p", "fb " + (S.prevOk ? "good" : "bad"), S.prevMsg));
     card.appendChild(input);
     if (S.cur.hint) card.appendChild(el("p", "alt", "💡 " + t("hintIs", { l: hintLetter(cfg.kind === "c" ? nameOf(d) : (lang === "ar" ? d.capShort : d.capEn)) })));
     var fb = el("p", "fb"); fb.setAttribute("aria-live", "polite");
@@ -1687,7 +1773,7 @@ function makeQuiz(root, cfg) {
       skip.addEventListener("click", function () { answer(false, false, null); });
       input.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); submit(); } });
       row.appendChild(check);
-      if (!S.cur.hint) {
+      if (!S.cur.hint && S.rt === "norm") {
         var hb = el("button", "btn ghost", t("hintBtn")); hb.type = "button";
         hb.addEventListener("click", function () { S.cur.hint = true; renderQ(); });
         row.appendChild(hb);
@@ -1699,7 +1785,7 @@ function makeQuiz(root, cfg) {
       if (S.cur.ok) fb.textContent = t("correct") + (S.cur.near ? " — " + t("spellNote") + ": " + cfg.answerText(d) : "");
       else fb.textContent = (S.cur.text === null ? t("skipped") : t("wrong")) + " — " + t("answerIs") + ": " + cfg.answerText(d);
       fb.className = "fb " + (S.cur.ok ? "good" : "bad");
-      var last = S.i === S.N - 1;
+      var last = S.i === S.N - 1 || (S.rt === "sd" && !S.cur.ok);
       var next = el("button", "btn", last ? t("result") : t("next")); next.type = "button";
       next.addEventListener("click", function () {
         if (last) { S.i++; S.mode = "end"; renderEnd(); } else { S.i++; S.cur = { done: false }; renderQ(); }
@@ -1728,6 +1814,7 @@ function makeQuiz(root, cfg) {
       S.cur = { done: true, ok: ok, near: !!near, text: text, hint: hinted };
       if (ok) S.score += hinted ? 0.5 : 1; else S.missed.push(d);
       missMark(cfg.key, d.iso, ok); SFX.play(ok ? "ok" : "bad"); ACH.run(ok);
+      if (S.rt === "ta") { if (!ok && text !== null) { S.deadline -= 3000; S.wrongN++; } taNext(ok, d); return; }
       renderQ();
     }
   }
@@ -1789,6 +1876,48 @@ function makeQuiz(root, cfg) {
     root.appendChild(card);
   }
 
+  function renderSpecialEnd() {
+    var sd = S.rt === "sd", card = el("div", "qcard"), score = S.score, total = S.N, ratio = sd ? (total ? score / total : 0) : Math.min(1, score / 40), C = 2 * Math.PI * 54;
+    var full = sd && score >= total;
+    var elapsed = sd ? S.elapsed : 60000;
+    if (!S.ach) { S.ach = true; ACH.special({ key: cfg.key, rt: S.rt, g: S.g, score: score, full: full }); S.fresh = ACH.take(); }
+    if (!S.rec) {
+      var rk = cfg.key + "-" + S.rt + "-" + S.g, prev = recGet(rk), kind = "none";
+      if (!prev) kind = "first"; else if (score > prev.score) kind = "score"; else if (sd && score === prev.score && elapsed < prev.time) kind = "time";
+      var best = kind === "none" ? prev : { score: score, time: elapsed };
+      if (kind !== "none") recSet(rk, best);
+      S.rec = { kind: kind, best: best };
+    }
+    var rc = S.rec;
+    if (!S.fx) { S.fx = true; SFX.play(rc.kind !== "none" || full ? "record" : "done"); }
+    card.appendChild(el("p", "setlbl", t(sd ? "sdTitle" : "taTitle")));
+    var ring = el("div", "ring" + (full ? " gold" : ""));
+    ring.innerHTML = '<svg viewBox="0 0 120 120" aria-hidden="true"><circle class="rbg" cx="60" cy="60" r="54"/><circle class="rfg" cx="60" cy="60" r="54" style="stroke-dasharray:' + C.toFixed(1) + ';--off:' + (C * (1 - ratio)).toFixed(1) + '"/></svg>';
+    var mid = el("div", "rmid"), big = el("b", "", "0"); mid.appendChild(big); mid.appendChild(el("span", "", sd ? t("sdSub", { n: total }) : t("taSub")));
+    ring.appendChild(mid); card.appendChild(ring); countUp(big, Math.round(score), 800, "");
+    card.appendChild(el("p", "rmsg", full ? t("sdAll") : sd ? t("sdOver") : t("taOver")));
+    var pills = el("div", "rpills"), tot = Math.round(score) + S.wrongN;
+    (sd ? [[t("rsStreak"), String(Math.round(score))], [t("rsTime"), fmtTime(elapsed, true)], [t("sdLeft", { n: "" }).replace(/[:：]?\s*$/, ""), String(Math.max(0, total - Math.round(score)))]]
+        : [[t("rsRight"), String(Math.round(score))], [t("rsWrong"), String(S.wrongN)], [t("rsAcc"), (tot ? Math.round(score / tot * 100) : 0) + "%"]]).forEach(function (x) {
+      var pl = el("div", "rpill"); pl.appendChild(el("b", "", x[1])); pl.appendChild(el("span", "", x[0])); pills.appendChild(pl);
+    });
+    card.appendChild(pills);
+    if (sd && !full && S.missed.length) card.appendChild(el("p", "alt", t("sdLost", { a: cfg.answerText(S.missed[S.missed.length - 1]) })));
+    if (S.fresh && S.fresh.length) {
+      card.appendChild(el("p", "misshead", t("rsBadges")));
+      var bw = el("div", "rbadges");
+      S.fresh.forEach(function (a) { bw.appendChild(el("span", "rbadge", a.e + " " + (lang === "ar" ? a.ar : a.en))); });
+      card.appendChild(bw);
+    }
+    if (rc.kind !== "none") card.appendChild(el("p", "rec", t(rc.kind === "first" ? "recFirst" : rc.kind === "score" ? "recScore" : "recTime")));
+    card.appendChild(el("p", "", t("rtBest", { s: fmtScore(rc.best.score) + (sd ? " — " + fmtTime(rc.best.time, true) : "") })));
+    var again = el("button", "btn", t("again")); again.type = "button"; again.addEventListener("click", function () { S.mode = "setup"; renderSetup(); });
+    var wrap = el("div", "row"); wrap.appendChild(again);
+    var hm = el("button", "btn ghost", t("navHome")); hm.type = "button"; hm.addEventListener("click", function () { showPanel("home"); });
+    wrap.appendChild(hm); card.appendChild(wrap);
+    root.appendChild(card);
+  }
+
   function renderDuelEnd() {
     root.textContent = "";
     var a = S.res[0], b = S.res[1], w = -1, why = "";
@@ -1822,6 +1951,7 @@ function makeQuiz(root, cfg) {
     if (cfg.map) cfg.map.setFull(false);
     if (S.endAt == null) { S.endAt = Date.now(); stopTick(); }
     S.elapsed = S.endAt - S.t0;
+    if (S.rt !== "norm" && !S.duel) { renderSpecialEnd(); return; }
     if (Math.min(S.i, S.N) === S.N && !S.ach && !S.duel) { S.ach = true; ACH.quizDone({ key: cfg.key, g: S.g, N: S.N, full: S.N === poolFor().length, score: S.score, elapsed: S.elapsed }); S.fresh = ACH.take(); }
     if (S.duel) {
       if (!S.res[S.p]) S.res[S.p] = { score: S.score, time: S.elapsed };
@@ -1879,7 +2009,7 @@ function makeQuiz(root, cfg) {
 }
 
 var quizFlags = makeQuiz(document.getElementById("quiz-flags"), {
-  key: "flags", titleKey: "tabFlags", kind: "c", pool: DATA,
+  key: "flags", modes: true, titleKey: "tabFlags", kind: "c", pool: DATA,
   prompt: function (card, d) {
     card.appendChild(el("p", "qtext", t("flagsQ")));
     var qf = el("div", "qflag"); qf.appendChild(flagImg(d, "")); card.appendChild(qf);
@@ -1888,7 +2018,7 @@ var quizFlags = makeQuiz(document.getElementById("quiz-flags"), {
   missLabel: function (d) { return both(d.ar, d.en); }
 });
 var quizCaps = makeQuiz(document.getElementById("quiz-caps"), {
-  key: "caps", titleKey: "tabCaps", kind: "k", pool: DATA.filter(function (d) { return !NO_CAP_QUIZ[d.iso]; }),
+  key: "caps", modes: true, titleKey: "tabCaps", kind: "k", pool: DATA.filter(function (d) { return !NO_CAP_QUIZ[d.iso]; }),
   prompt: function (card, d) {
     var qs = el("div", "qflag small"); qs.appendChild(flagImg(d, "")); card.appendChild(qs);
     card.appendChild(el("p", "qtext", t("capsQ", { name: nameOf(d) })));
@@ -3330,11 +3460,119 @@ document.getElementById("langbtn").addEventListener("click", function () {
   try { localStorage.setItem("lang", lang); } catch (e) {}
   applyLang();
 });
+/* ---------- Did you know? ---------- */
+var FACTS = (function () {
+  var HAND = [
+    ["أصغر دولة في العالم مساحةً هي الفاتيكان، ومساحتها أقل من نصف كيلومتر مربع.", "The world's smallest country is Vatican City, with an area under half a square kilometre.", "VA"],
+    ["تمتد روسيا على 11 منطقة زمنية.", "Russia spans 11 time zones.", "RU"],
+    ["تملك كندا أطول ساحل في العالم.", "Canada has the longest coastline in the world.", "CA"],
+    ["لبوليفيا عاصمتان: لاباز مقرّ الحكومة، وسوكري العاصمة الدستورية.", "Bolivia has two capitals: La Paz (seat of government) and Sucre (constitutional capital).", "BO"],
+    ["لجنوب أفريقيا ثلاث عواصم: بريتوريا للسلطة التنفيذية، وكيب تاون للتشريعية، وبلومفونتين للقضائية.", "South Africa has three capitals: Pretoria (executive), Cape Town (legislative) and Bloemfontein (judicial).", "ZA"],
+    ["دولة ليسوتو محاطة بالكامل بأراضي جنوب أفريقيا.", "Lesotho is completely surrounded by South Africa.", "LS"],
+    ["سان مارينو والفاتيكان دولتان محاطتان بالكامل بأراضي إيطاليا.", "San Marino and Vatican City are both completely surrounded by Italy.", "SM"],
+    ["منغوليا من أقل دول العالم كثافة سكانية.", "Mongolia is one of the least densely populated countries in the world.", "MN"],
+    ["تقع مدينة إسطنبول على قارتين: أوروبا وآسيا، يفصل بينهما مضيق البوسفور.", "Istanbul lies on two continents, Europe and Asia, separated by the Bosphorus.", "TR"],
+    ["تضم إندونيسيا أكثر من 17 ألف جزيرة.", "Indonesia consists of more than 17,000 islands.", "ID"],
+    ["تتألف اليابان من أكثر من 6800 جزيرة.", "Japan is made up of more than 6,800 islands.", "JP"],
+    ["ليس لآيسلندا جيش دائم.", "Iceland has no standing army.", "IS"],
+    ["ألغت كوستاريكا جيشها الدائم سنة 1948.", "Costa Rica abolished its standing army in 1948.", "CR"],
+    ["أفريقيا هي القارة الأكثر دولاً، إذ تضم 54 دولة معترفاً بها في الأمم المتحدة.", "Africa is the continent with the most countries: 54 recognised by the United Nations.", null],
+    ["البرازيل هي الدولة الوحيدة في أمريكا الجنوبية التي لغتها الرسمية البرتغالية.", "Brazil is the only country in South America whose official language is Portuguese.", "BR"],
+    ["لسويسرا أربع لغات وطنية: الألمانية والفرنسية والإيطالية والرومانشية.", "Switzerland has four national languages: German, French, Italian and Romansh.", "CH"],
+    ["تقيس بوتان تقدّمها بمؤشر «السعادة القومية الإجمالية».", "Bhutan measures progress with the «Gross National Happiness» index.", "BT"],
+    ["علم نيبال هو العلم الوطني الوحيد في العالم الذي ليس رباعي الأضلاع.", "Nepal's is the only national flag in the world that is not a quadrilateral.", "NP"],
+    ["ليختنشتاين وأوزبكستان دولتان «حبيستان مرتين»، أي أن كل جيرانهما دول لا تطل على بحر.", "Liechtenstein and Uzbekistan are doubly landlocked: every neighbour is landlocked too.", "LI"],
+    ["تشيلي أطول دولة من الشمال إلى الجنوب، فطولها نحو 4300 كيلومتر.", "Chile is the longest country from north to south, about 4,300 km.", "CL"],
+    ["أندورا لا فيلا هي أعلى عاصمة في أوروبا ارتفاعاً.", "Andorra la Vella is the highest capital city in Europe.", "AD"],
+    ["جزر المالديف أخفض دول العالم ارتفاعاً، وأعلى نقطة طبيعية فيها نحو مترين ونصف.", "The Maldives is the world's lowest-lying country; its highest natural point is about 2.4 metres.", "MV"],
+    ["تتشارك الصين وروسيا مع 14 دولة مجاورة لكل منهما.", "China and Russia each border 14 countries.", "CN"],
+    ["يتحدث سكان بابوا غينيا الجديدة أكثر من 800 لغة، وهي أكثر دولة تنوعاً لغوياً.", "More than 800 languages are spoken in Papua New Guinea, the most linguistically diverse country.", "PG"],
+    ["تتبع إثيوبيا تقويماً خاصاً من 13 شهراً، ويتأخر عن التقويم الميلادي بنحو 7 إلى 8 سنوات.", "Ethiopia uses its own 13-month calendar, about 7 to 8 years behind the Gregorian one.", "ET"],
+    ["في فنلندا أكثر من 180 ألف بحيرة.", "Finland has more than 180,000 lakes.", "FI"],
+    ["ليس في المملكة العربية السعودية أي نهر دائم الجريان.", "Saudi Arabia has no permanent rivers.", "SA"],
+    ["كازاخستان أكبر دولة في العالم مساحةً بين الدول التي لا تطل على بحر.", "Kazakhstan is the largest landlocked country in the world.", "KZ"],
+    ["تتألف فيجي من نحو 330 جزيرة.", "Fiji is made up of about 330 islands.", "FJ"],
+    ["البحر الميت، الواقع بين الأردن وفلسطين، أخفض منطقة يابسة على سطح الأرض.", "The Dead Sea, between Jordan and Palestine, is the lowest land area on Earth.", "JO"],
+    ["اسم الإكوادور يعني «خط الاستواء» بالإسبانية، لأن الخط يمرّ بأراضيها.", "Ecuador is Spanish for «equator», because the equator passes through the country.", "EC"],
+    ["تقع قمة إيفرست، أعلى قمة في العالم، على الحدود بين نيبال والصين.", "Mount Everest, the highest peak on Earth, lies on the border between Nepal and China.", "NP"],
+    ["أستراليا دولة وقارة في الوقت نفسه بحسب بعض التقسيمات.", "Australia is both a country and a continent, according to some divisions.", "AU"],
+    ["الجزائر أكبر دولة في أفريقيا مساحةً.", "Algeria is the largest country in Africa by area.", "DZ"]
+  ];
+  function by(iso) { return DATA.filter(function (d) { return d.iso === iso; })[0]; }
+  function real() { return DATA.filter(function (d) { return d.iso.indexOf("GB-") !== 0; }); }
+  function area(d) { return INFO[d.iso] ? INFO[d.iso].area : 0; }
+  function extreme(list, f, max) { var b = null; list.forEach(function (d) { if (f(d) > 0 && (!b || (max ? f(d) > f(b) : f(d) < f(b)))) b = d; }); return b; }
+  function gen() {
+    var out = [], L = function () { return lang; };
+    ["F", "A", "E", "N", "S", "O"].forEach(function (c) {
+      function cl() { return real().filter(function (d) { return d.c === c; }); }
+      var cn = function () { return CONT[c][lang]; };
+      out.push({ iso: function () { return extreme(cl(), area, true).iso; }, f: function () { var d = extreme(cl(), area, true); return lang === "ar" ? "أكبر دولة في " + cn() + " مساحةً هي " + nameOf(d) + "، ومساحتها " + fmtArea(area(d)) + " كم²." : "The largest country in " + cn() + " is " + nameOf(d) + ", at " + fmtArea(area(d)) + " km²."; } });
+      out.push({ iso: function () { return extreme(cl(), area, false).iso; }, f: function () { var d = extreme(cl(), area, false); return lang === "ar" ? "أصغر دولة في " + cn() + " مساحةً هي " + nameOf(d) + "، ومساحتها " + fmtArea(area(d)) + " كم²." : "The smallest country in " + cn() + " is " + nameOf(d) + ", at " + fmtArea(area(d)) + " km²."; } });
+      out.push({ iso: function () { return extreme(cl(), function (d) { return d.pop; }, true).iso; }, f: function () { var d = extreme(cl(), function (d) { return d.pop; }, true); return lang === "ar" ? "أكثر دول " + cn() + " سكاناً هي " + nameOf(d) + "، وعدد سكانها نحو " + fmtPop(d.pop) + "." : "The most populous country in " + cn() + " is " + nameOf(d) + ", with about " + fmtPop(d.pop) + " people."; } });
+      out.push({ iso: function () { return extreme(cl(), function (d) { return d.year || 0; }, true).iso; }, f: function () { var d = extreme(cl(), function (d) { return d.year || 0; }, true); return lang === "ar" ? "من أحدث دول " + cn() + " استقلالاً: " + nameOf(d) + "، سنة " + d.year + "." : "One of the most recently independent countries in " + cn() + " is " + nameOf(d) + ", in " + d.year + "."; } });
+    });
+    out.push({ iso: function () { return null; }, f: function () {
+      var m = 0, ls = []; real().forEach(function (d) { var n = INFO[d.iso] ? INFO[d.iso].nb.length : 0; if (n > m) { m = n; ls = [d]; } else if (n === m && n) ls.push(d); });
+      var nm = ls.map(nameOf).join(lang === "ar" ? " و" : " and ");
+      return lang === "ar" ? "أكثر الدول جيراناً براً في التطبيق: " + nm + "، بـ" + m + " دولة مجاورة لكل منها." : "The countries with the most land neighbours in the app: " + nm + ", with " + m + " each.";
+    } });
+    out.push({ iso: function () { return null; }, f: function () {
+      var n = real().filter(function (d) { return INFO[d.iso] && INFO[d.iso].nb.length === 0; }).length;
+      return lang === "ar" ? n + " دولة في التطبيق لا تشترك في حدود برية مع أي دولة أخرى." : n + " countries in the app share no land border with any other country.";
+    } });
+    out.push({ iso: function () { return null; }, f: function () {
+      var n = real().filter(function (d) { return d.year >= 1990; }).length;
+      return lang === "ar" ? "استقلت " + n + " دولة من دول التطبيق منذ عام 1990." : n + " countries in the app became independent in 1990 or later.";
+    } });
+    out.push({ iso: function () { return null; }, f: function () {
+      var n = real().filter(function (d) { return d.cur && d.cur.indexOf("اليورو") >= 0; }).length;
+      return lang === "ar" ? "تستخدم " + n + " دولة في التطبيق اليورو عملةً لها." : n + " countries in the app use the euro.";
+    } });
+    return out;
+  }
+  function landmarks() {
+    return real().filter(function (d) { return INFO[d.iso]; }).map(function (d) {
+      return { iso: function () { return d.iso; }, f: function () {
+        var lm = lang === "ar" ? INFO[d.iso].lmAr : INFO[d.iso].lmEn;
+        return lang === "ar" ? "من أشهر معالم " + nameOf(d) + ": " + lm + ". وعاصمتها " + d.cap + "." : "One of the best-known landmarks of " + nameOf(d) + " is " + lm + ". Its capital is " + d.capEn + ".";
+      } };
+    });
+  }
+  function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function sh(a, seed) { var r = rng(seed), b = a.slice(), i, j, x; for (i = b.length - 1; i > 0; i--) { j = Math.floor(r() * (i + 1)); x = b[i]; b[i] = b[j]; b[j] = x; } return b; }
+  var H = null, G = null, Lm = null;
+  function init() {
+    if (H) return;
+    H = sh(HAND.map(function (x) { return { iso: function () { return x[2]; }, f: function () { return lang === "ar" ? x[0] : x[1]; } }; }), 11);
+    G = sh(gen(), 22); Lm = sh(landmarks(), 33);
+  }
+  function dayNo() { var d = new Date(); return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); }
+  function at(n) {
+    init(); var slot = n % 4, cyc = Math.floor(n / 4), x;
+    if (slot === 0) x = H[cyc % H.length]; else if (slot === 1) x = G[cyc % G.length]; else x = Lm[(cyc * 2 + slot - 2) % Lm.length];
+    var iso = x.iso(); return { text: x.f(), d: iso ? by(iso) : null };
+  }
+  return { at: at, day: dayNo };
+})();
+var factOff = 0;
+function renderFact(box) {
+  box.textContent = "";
+  var f = FACTS.at(FACTS.day() + factOff);
+  var top = el("div", "factt"); top.appendChild(svgIcon("bulb")); top.appendChild(el("b", "", t("factTitle")));
+  if (f.d) { var fl = el("span", "factflag"); fl.appendChild(flagImg(f.d, "mini")); top.appendChild(fl); }
+  box.appendChild(top);
+  box.appendChild(el("p", "factx", f.text));
+  var mb = el("button", "factbtn", t("factMore")); mb.type = "button";
+  mb.addEventListener("click", function () { factOff++; renderFact(box); });
+  box.appendChild(mb);
+}
 /* ---------- Home screen ---------- */
 var ICON = {
   flags: "M6 21V4M6 5h11l-2 4 2 4H6", caps: "M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11zM12 7.6a2.4 2.4 0 1 0 0 4.8 2.4 2.4 0 0 0 0-4.8z",
   map: "M3 6.5l6-2.5 6 2.5 6-2.5v13.5l-6 2.5-6-2.5-6 2.5zM9 4v13.5M15 6.5V20", maprev: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9S14.6 18.4 12 21c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z",
   cmp: "M12 4v16M7 20h10M5 7h14M5 7l-2.5 6a3 3 0 0 0 5 0zM19 7l-2.5 6a3 3 0 0 0 5 0z", lm: "M3 20h18M5 20V10M19 20V10M9 20v-6h6v6M3 10l9-6 9 6",
+  bulb: "M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z",
   flame: "M12 3c1 3 4 4.5 4 9a4 4 0 0 1-8 0c0-1.6.6-2.6 1.4-3.6C10 9.6 11.4 8 12 3zM12 21a2.5 2.5 0 0 1-2.5-2.5c0-1.4 1.2-2 2.5-3.5 1.3 1.5 2.5 2.1 2.5 3.5A2.5 2.5 0 0 1 12 21z", medal: "M8 3h8l-2 6H10zM12 21a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM12 13.5l.9 1.8 2 .3-1.4 1.4.3 2-1.8-.9-1.8.9.3-2-1.4-1.4 2-.3z", search: "M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM21 21l-4.5-4.5M8.5 11h5",
   daily: "M4 8a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM8 3v4M16 3v4M4 11h16M12 13.2l1.1 2.2 2.4.3-1.8 1.7.5 2.4-2.2-1.2-2.2 1.2.5-2.4-1.8-1.7 2.4-.3z"
 };
@@ -3366,6 +3604,7 @@ function renderHome() {
   var tx = el("div", ""); tx.appendChild(el("b", "", t("tabDaily")));
   tx.appendChild(el("span", "", done ? t("hdDailyDone", { s: fmtScore(dd.score || 0), n: 30 }) : t("hdDailyTodo")));
   db.appendChild(tx); db.addEventListener("click", function () { showPanel("daily"); }); box.appendChild(db);
+  var fb0 = el("div", "factcard"); renderFact(fb0); box.appendChild(fb0);
   var st = el("div", "hstats"), ac = ACH.count();
   var s1 = el("div", "hstat"); s1.appendChild(svgIcon("flame")); s1.appendChild(document.createTextNode(" " + t("hStreak", { n: STREAK.current() }))); st.appendChild(s1);
   var s2 = el("div", "hstat"); s2.appendChild(svgIcon("medal")); s2.appendChild(document.createTextNode(" " + t("hAch", { a: ac.a, n: ac.n }))); st.appendChild(s2);
