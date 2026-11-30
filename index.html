@@ -322,12 +322,16 @@ dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; font-variant-numeric:
 .mapbox { position: relative; width: 100%; height: clamp(190px, 54vw, 360px); margin: 10px 0 0; background: var(--sea); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; }
 .mapbox > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .land { fill: var(--land); stroke: var(--landline); }
+.land.mem-ok { fill: var(--good-soft); fill: color-mix(in srgb, var(--good) 55%, var(--land)); }
+.land.mem-no { fill: var(--bad); fill: color-mix(in srgb, var(--bad) 80%, var(--land)); }
 .land.good { fill: var(--good); }
 .land.bad { fill: var(--bad); }
 .moving .land { shape-rendering: optimizeSpeed; }
 .dot { fill: none; stroke: var(--gold); }
-.dot.good { fill: var(--good); stroke: var(--good); }
-.dot.bad { fill: var(--bad); stroke: var(--bad); }
+.dot.mem-ok { fill: var(--good); stroke: var(--good); opacity: .6; }
+.dot.mem-no { fill: var(--bad); stroke: var(--bad); opacity: .8; }
+.dot.good { fill: var(--good); stroke: var(--good); opacity: 1; }
+.dot.bad { fill: var(--bad); stroke: var(--bad); opacity: 1; }
 .hit { fill: transparent; stroke: none; pointer-events: all; }
 .mapmsg { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 16px; text-align: center; color: var(--muted); }
 .mapmsg p { margin: 0; }
@@ -1852,6 +1856,7 @@ function makeQuiz(root, cfg) {
 
   function startSpecial(rt) {
     S.rt = rt; S.qs = shuffle(poolFor().slice()); S.N = S.qs.length;
+    if (cfg.map) cfg.map.memReset();
     S.i = 0; S.score = 0; S.missed = []; S.wrongN = 0; S.cur = { done: false }; S.mode = "q"; S.prevMsg = ""; S.prevOk = true;
     S.t0 = Date.now(); S.deadline = S.t0 + 60000; S.endAt = null; S.rec = null; S.fx = false; S.ach = false; S.fresh = []; S.p = 0; S.res = [];
     startTick(); renderQ();
@@ -1869,6 +1874,7 @@ function makeQuiz(root, cfg) {
   }
   function start(n) {
     S.rt = "norm";
+    if (cfg.map) cfg.map.memReset();
     S.N = n; S.m0 = srsMastered(cfg.key, cfg.pool);
     S.qs = S.g === "miss" ? shuffle(poolFor().slice(0, n)) : shuffle(poolFor().slice()).slice(0, n);
     S.i = 0; S.score = 0; S.missed = []; S.cur = { done: false }; S.mode = "q";
@@ -1994,6 +2000,7 @@ function makeQuiz(root, cfg) {
       function go() {
         if (went || S.mode !== "q" || S.i !== qi || !S.cur.done) return;
         went = true;
+        if (M.memAdd) M.memAdd(d.iso, S.cur.ok);
         M.resetView();
         if (last) { S.i++; S.mode = "end"; renderEnd(); } else { S.i++; S.cur = { done: false }; renderQ(); }
       }
@@ -2020,6 +2027,7 @@ function makeQuiz(root, cfg) {
     var go2 = el("button", "btn", t("handBtn", { name: pname(1) })); go2.type = "button";
     go2.addEventListener("click", function () {
       S.p = 1; S.i = 0; S.score = 0; S.missed = []; S.cur = { done: false }; S.mode = "q";
+      if (cfg.map) cfg.map.memReset();
       S.t0 = Date.now(); S.endAt = null; startTick(); renderQ();
     });
     var hw = el("div", "row"); hw.appendChild(go2); card.appendChild(hw);
@@ -2360,6 +2368,7 @@ function MapView() {
   var svg, vp, dotG, zoomBox, zBtns = [];
   var W = 0, H = 0, S = 1, minS = 1, maxS = 60, tx = 0, ty = 0, cw = 0, ch = 0, dotS = 0, ox = 0, oy = 0;
   var feats = {}, dots = {}, marks = [];
+  var mem = {}, memOn = false;
   var ready = false, loading = false, failed = false;
   var current = null, accepting = false, raf = 0, anim = 0, P = {}, st = null;
   var BY = {};
@@ -2532,6 +2541,15 @@ function MapView() {
       if (n) { n.classList.add(cls); marks.push([n, cls]); }
     });
   }
+  /* countries already answered in this run keep a quiet colour (map quiz only) */
+  function memPaint(id, cls) {
+    [feats[id] && feats[id].el, dots[id] && dots[id].dot].forEach(function (n) {
+      if (!n) return;
+      n.classList.remove("mem-ok", "mem-no");
+      if (cls) n.classList.add(cls);
+    });
+  }
+  function memReset() { for (var id in mem) memPaint(id, null); mem = {}; }
   function clearMarks() { marks.forEach(function (m) { m[0].classList.remove(m[1]); }); marks = []; }
   function tappedName(id) { return BY[id] ? nameOf(BY[id]) : id === "NI" ? (lang === "ar" ? "أيرلندا الشمالية" : "Northern Ireland") : (feats[id] ? feats[id].name : id); }
 
@@ -2560,6 +2578,8 @@ function MapView() {
       var dx = r.left + tx + dots[ans].x * S - cx, dy = r.top + ty + dots[ans].y * S - cy;
       if (Math.sqrt(dx * dx + dy * dy) <= 24) ok = true;
     }
+    if (!ok && !id) return;
+    if (!ok && memOn && mem[id]) return;
     current.answered = true; accepting = false;
     clearMarks(); mark(ans, "good");
     if (!ok && id) mark(id, "bad");
@@ -2692,6 +2712,9 @@ function MapView() {
     hud: function (info) { hudInfo = info; drawHud(); },
     onShow: function () { ensure(); layout(); },
     resetView: resetView,
+    useMem: function (on) { memOn = !!on; },
+    memReset: memReset,
+    memAdd: function (iso, ok) { if (!memOn) return; mem[iso] = ok ? 1 : 2; memPaint(iso, ok ? "mem-ok" : "mem-no"); },
     reveal: function (d) { current = null; accepting = false; showId = d.iso; clearMarks(); ensure(); if (ready) requestAnimationFrame(applyShow); },
     begin: function (d, cb) { showId = null; clearMarks(); current = { d: d, cb: cb, answered: false }; accepting = ready; ensure(); },
     giveUp: function () {
@@ -2708,6 +2731,7 @@ function MapView() {
   };
 }
 var mapView = MapView();
+mapView.useMem(true);
 var quizMap = makeQuiz(document.getElementById("quiz-map"), {
   key: "map", titleKey: "tabMap", kind: "m", pool: DATA, map: mapView,
   prompt: function (card, d) {
