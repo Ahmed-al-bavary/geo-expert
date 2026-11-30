@@ -1,20 +1,22 @@
-var CACHE = "geo-expert-v37";
+var CACHE = "geo-expert-v38";
 var FLAGS = "geo-flags-v1";
+var MAPS = "geo-map-v1";
 var SHELL = ["./", "index.html", "manifest.webmanifest"];
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(SHELL); }).then(function () { return self.skipWaiting(); }));
 });
 self.addEventListener("activate", function (e) {
   e.waitUntil(caches.keys().then(function (ks) {
-    return Promise.all(ks.filter(function (k) { return k !== CACHE && k !== FLAGS; }).map(function (k) { return caches.delete(k); }));
+    return Promise.all(ks.filter(function (k) { return k !== CACHE && k !== FLAGS && k !== MAPS; }).map(function (k) { return caches.delete(k); }));
   }).then(function () { return self.clients.claim(); }));
 });
 /* Flag images: kept in their own cache (survives app updates), served from the phone first. */
 function isFlag(u) {
   return (u.hostname === "cdn.jsdelivr.net" && u.pathname.indexOf("/npm/flag-icons@") === 0) || u.hostname === "flagcdn.com";
 }
-function flagResp(req) {
-  return caches.open(FLAGS).then(function (c) {
+function isMap(u) { return u.hostname === "cdn.jsdelivr.net" && u.pathname.indexOf("/npm/world-atlas@") === 0; }
+function flagResp(req, store) {
+  return caches.open(store || FLAGS).then(function (c) {
     return c.match(req.url).then(function (hit) {
       if (hit) return hit;
       return fetch(req.url, { mode: "cors" }).then(function (res) {
@@ -49,15 +51,24 @@ function prefetch(items) {
     });
   }).then(function () { busy = false; return say({ type: "flagdone" }); }, function () { busy = false; return say({ type: "flagdone" }); });
 }
+function prefetchMap(url) {
+  return caches.open(MAPS).then(function (c) { return c.match(url).then(function (h) { return h || grab(c, url); }); }).catch(function () {});
+}
 self.addEventListener("message", function (e) {
   var m = e.data;
-  if (m && m.type === "flags" && Array.isArray(m.items)) e.waitUntil(prefetch(m.items));
+  if (m && m.type === "flags" && Array.isArray(m.items)) {
+    var jobs = [];
+    if (typeof m.map === "string" && m.map.indexOf("https://cdn.jsdelivr.net/npm/world-atlas@") === 0) jobs.push(prefetchMap(m.map));
+    jobs.push(prefetch(m.items));
+    e.waitUntil(Promise.all(jobs).then(function () { return say({ type: "flagdone" }); }));
+  }
 });
 /* Everything else: cache first, refreshed in the background, so the app opens offline after one online visit. */
 self.addEventListener("fetch", function (e) {
   if (e.request.method !== "GET") return;
   var u = new URL(e.request.url);
   if (isFlag(u)) { e.respondWith(flagResp(e.request)); return; }
+  if (isMap(u)) { e.respondWith(flagResp(e.request, MAPS)); return; }
   e.respondWith(caches.match(e.request).then(function (hit) {
     var net = fetch(e.request).then(function (res) {
       if (res && (res.ok || (res.type === "opaque" && e.request.destination !== "image"))) {
