@@ -216,6 +216,20 @@ html[dir="rtl"] .autobar i { transform-origin: right center; }
 .copt.good { border-color: var(--good); background: var(--good-soft); }
 .copt.bad { border-color: var(--bad); background: var(--bad-soft); }
 .copt:disabled { cursor: default; opacity: 1; }
+.fcctl { display: grid; gap: 10px; margin-bottom: 12px; }
+.fcprog { display: flex; justify-content: space-between; gap: 8px; font-size: .9rem; color: var(--muted); margin: 6px 2px 8px; }
+.fccard { width: 100%; cursor: pointer; font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 28px 18px; min-height: 300px; text-align: center; box-shadow: var(--shadow); position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; touch-action: pan-y; -webkit-tap-highlight-color: transparent; }
+.fccard.back { border-color: var(--accent); }
+.fcbig { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.8rem, 8vw, 2.6rem); line-height: 1.2; overflow-wrap: anywhere; text-wrap: balance; }
+.fcrow { margin: 2px 0; font-size: .95rem; text-align: center; overflow-wrap: anywhere; }
+.fcrow b { color: var(--muted); font-weight: 600; margin-inline-end: 6px; }
+.fcbadge { position: absolute; top: 12px; inset-inline-end: 14px; font-size: .8rem; font-weight: 700; color: var(--good); }
+.fchint { color: var(--muted); font-size: .85rem; margin: 10px 0 0; }
+.fcnav { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+.fcnav .btn { width: 100%; padding-inline: 10px; }
+.fcin { animation: fcin .22s ease-out; }
+@keyframes fcin { from { opacity: .3; transform: scale(.97); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .fcin { animation: none !important; } }
 .lbsheet { width: min(100%, 560px); max-height: 88vh; overflow-y: auto; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 24px 24px 0 0; padding: 18px 16px calc(20px + env(safe-area-inset-bottom, 0px)); box-shadow: var(--shadow); }
 .lbhead { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .lbhead h2 { margin: 0; font-family: var(--font-display); font-size: 1.25rem; }
@@ -477,6 +491,7 @@ body.mapfs .tabs { display: none; }
   <section id="p-info" hidden><div class="quiz" id="quiz-info"></div></section>
   <section id="p-cmp" hidden><div class="quiz" id="quiz-cmp"></div></section>
   <section id="p-lm" hidden><div class="quiz" id="quiz-lm"></div></section>
+  <section id="p-fc" hidden><div class="quiz" id="quiz-fc"></div></section>
   <section id="p-map" hidden><div class="chips subsw" id="sw-map"></div><div class="quiz" id="quiz-map"></div><div class="quiz" id="quiz-maprev" hidden></div></section>
   <section id="p-daily" hidden><div class="quiz" id="quiz-daily"></div></section>
 </main>
@@ -711,6 +726,7 @@ var STR = {
     iqlang: "ما اللغة الرسمية في {name}؟", iqcur: "ما عملة {name}؟", iqyear: "في أي سنة نالت {name} استقلالها؟", iqfrom: "ممن استقلت {name}؟",
     shBtn: "شارك نتيجتك", shCopied: "✓ تم النسخ", shText: "أجبت {s}/{n} في {what} ⏱ {time}", shSd: "بقيت حياً {n} سؤالاً في {what} (الموت المفاجئ) ⚡", shTa: "{n} إجابة صحيحة في 60 ثانية في {what} ⏱", shDaily: "ختمة اليوم {s}/{n} 📅 سلسلتي {k} يوماً 🔥", shTail: "تحدَّني في Geo Expert 🌍", tabNb: "الجيران", hdNb: "اكتب الدول التي تحدّ كل دولة", nbChances: "الفرص المتبقية", nbOver: "انتهت الجولة باستهلاك الفرص الخمس.", nbAllDone: "أنهيت كل الدول! 🛡️", nbAllInfo: "5 فرص للجولة كلها: كل دولة خاطئة أو «لا أعرف» تستهلك فرصة.", tabMapRev: "أشكال الدول", tabLm: "المعالم",
     hWelcome: "اختر تحدياً", hdFlags: "خمّن الدولة من علمها", hdCaps: "اكتب عاصمة كل دولة", hdMap: "المس مكان الدولة على الخريطة", hdMapRev: "تعرّف على الدولة من شكلها", hdCmp: "قارن الدول: المساحة والسكان والاستقلال", hdLm: "في أي دولة يقع هذا المعلم؟",
+    tabFc: "بطاقات المراجعة", hdFc: "اقلب البطاقة وراجع الدول بلا ضغط", fcProg: "حفظت {k} من {n}", fcFront: "تبدأ البطاقة بـ", fcF0: "العلم", fcF1: "الدولة", fcF2: "العاصمة", fcUnk: "غير المحفوظة فقط", fcTap: "اضغط لقلب البطاقة", fcQ0: "ما هذه الدولة؟", fcQ2: "عاصمة أي دولة؟", fcKnow: "عرفتها ✅", fcAgain: "أعيدها لاحقاً 🔁", fcPrev: "السابق", fcNext: "التالي", fcSaved: "✅ محفوظة", fcDone: "أحسنت! حفظت كل بطاقات هذا التصنيف 🎉", fcReset: "إعادة ضبط الحفظ", fcSure: "اضغط مرة أخرى للتأكيد",
     hdDailyDone: "أكملت تحدي اليوم: {s} / {n}", hdDailyTodo: "تحدٍّ جديد كل يوم · 30 نقطة", hBest: "أفضل نتيجة: {p}%", hNone: "لم تلعب بعد", hStreak: "{n} يوماً متتالياً", hAch: "{a} / {n} إنجاز",
     rsScore: "النقاط", rsWrong: "الأخطاء", rsTime: "الزمن", rsBadges: "إنجازات جديدة", rsMiss: "راجع الدول الضعيفة",
     emptyHint: "جرّب اسماً آخر أو غيّر القارة.", splashTag: "تعلّم جغرافيا العالم",
@@ -781,6 +797,7 @@ var STR = {
     iqlang: "What is the official language of {name}?", iqcur: "What is the currency of {name}?", iqyear: "In which year did {name} gain independence?", iqfrom: "Who did {name} gain independence from?",
     shBtn: "Share result", shCopied: "✓ Copied", shText: "I scored {s}/{n} in {what} ⏱ {time}", shSd: "I survived {n} questions in {what} (Sudden death) ⚡", shTa: "{n} correct in 60 seconds in {what} ⏱", shDaily: "Today's challenge: {s}/{n} 📅 {k}-day streak 🔥", shTail: "Challenge me on Geo Expert 🌍", tabNb: "Neighbours", hdNb: "Name the countries bordering each country", nbChances: "Chances left", nbOver: "The round ended after all 5 chances were used.", nbAllDone: "You cleared every country! 🛡️", nbAllInfo: "5 chances for the whole round: each wrong country or «I don't know» uses one.", tabMapRev: "Country shapes", tabLm: "Landmarks",
     hWelcome: "Pick a challenge", hdFlags: "Guess the country from its flag", hdCaps: "Type each country's capital", hdMap: "Tap the country on the map", hdMapRev: "Recognise a country by its shape", hdCmp: "Compare countries by area, population and independence", hdLm: "Which country has this landmark?",
+    tabFc: "Flashcards", hdFc: "Flip cards and review countries at your own pace", fcProg: "Learned {k} of {n}", fcFront: "Card starts with", fcF0: "Flag", fcF1: "Country", fcF2: "Capital", fcUnk: "Not learned only", fcTap: "Tap to flip", fcQ0: "Which country is this?", fcQ2: "Capital of which country?", fcKnow: "Got it ✅", fcAgain: "Again later 🔁", fcPrev: "Previous", fcNext: "Next", fcSaved: "✅ Learned", fcDone: "Well done! You learned every card in this filter 🎉", fcReset: "Reset progress", fcSure: "Tap again to confirm",
     hdDailyDone: "You finished today's challenge: {s} / {n}", hdDailyTodo: "A new challenge every day · 30 points", hBest: "Best: {p}%", hNone: "Not played yet", hStreak: "{n}-day streak", hAch: "{a} / {n} badges",
     rsScore: "Score", rsWrong: "Mistakes", rsTime: "Time", rsBadges: "New badges", rsMiss: "Review weak countries",
     emptyHint: "Try another name or change the continent.", splashTag: "Learn the world's geography",
@@ -1283,8 +1300,8 @@ function shuffle(a) {
 }
 
 /* ---------- Tabs ---------- */
-var PANELS = ["home", "guide", "flags", "caps", "cmp", "nb", "info", "lm", "map", "daily", "ach"];
-var CHAL = { flags: 1, caps: 1, cmp: 1, nb: 1, info: 1, lm: 1, map: 1 };
+var PANELS = ["home", "guide", "flags", "caps", "cmp", "nb", "info", "lm", "fc", "map", "daily", "ach"];
+var CHAL = { flags: 1, caps: 1, cmp: 1, nb: 1, info: 1, lm: 1, fc: 1, map: 1 };
 function showPanel(p) {
   PANELS.forEach(function (q) {
     document.getElementById("p-" + q).hidden = q !== p;
@@ -1293,6 +1310,7 @@ function showPanel(p) {
   });
   if (p === "map") mapSw.show();
   if (p === "daily") daily.onShow();
+  if (p === "fc") FC.onShow();
   if (p === "home") renderHome();
   if (p === "ach") renderAch();
   window.scrollTo(0, 0);
@@ -1914,6 +1932,7 @@ function makeQuiz(root, cfg) {
     if (S.shownQ !== d) { S.shownQ = d; if (cfg.kind !== "m") card.classList.add("qin"); }
     cfg.prompt(card, d);
     if (cfg.map) { mapQuestion(card, d); root.appendChild(card); return; }
+    if (cfg.choices) { choiceQuestion(card, d); root.appendChild(card); return; }
     var input = el("input", "ans");
     input.type = "text"; input.setAttribute("dir", "auto");
     input.setAttribute("autocomplete", "off"); input.setAttribute("autocapitalize", "off"); input.setAttribute("spellcheck", "false");
@@ -1974,6 +1993,52 @@ function makeQuiz(root, cfg) {
       if (ok) S.score += hinted ? 0.5 : 1; else S.missed.push(d);
       missMark(cfg.key, d.iso, ok); SFX.play(ok ? "ok" : "bad"); ACH.run(ok);
       if (S.rt === "ta") { if (!ok && text !== null) { S.deadline -= 3000; S.wrongN++; } taNext(ok, d); return; }
+      renderQ();
+    }
+  }
+
+  function choiceQuestion(card, d) {
+    if (S.chFor !== d) { S.chFor = d; S.ch = cfg.choices(d); }
+    var list = el("div", "copts");
+    S.ch.forEach(function (x) {
+      var b = el("button", "copt", nameOf(x)); b.type = "button"; b.setAttribute("dir", "auto");
+      if (S.cur.done) {
+        b.disabled = true;
+        if (x === d) b.classList.add("good"); else if (x.iso === S.cur.pick) b.classList.add("bad");
+      } else b.addEventListener("click", function () { pick(x === d, x.iso); });
+      list.appendChild(b);
+    });
+    card.appendChild(list);
+    var fb = el("p", "fb"); fb.setAttribute("aria-live", "polite");
+    var row = el("div", "row");
+    if (!S.cur.done) {
+      var skip = el("button", "btn ghost", t("skip")); skip.type = "button";
+      skip.addEventListener("click", function () { pick(false, null); });
+      row.appendChild(skip);
+    } else {
+      fb.textContent = S.cur.ok ? t("correct") : (S.cur.pick === null ? t("skipped") : t("wrong")) + " — " + t("answerIs") + ": " + cfg.answerText(d);
+      fb.className = "fb " + (S.cur.ok ? "good" : "bad");
+      var last = S.i === S.N - 1;
+      var next = el("button", "btn", last ? t("result") : t("next")); next.type = "button";
+      next.addEventListener("click", function () {
+        if (last) { S.i++; S.mode = "end"; renderEnd(); } else { S.i++; S.cur = { done: false }; renderQ(); }
+      });
+      row.appendChild(next);
+      setTimeout(function () { next.focus(); }, 0);
+      autoNext(card, next, S.cur.ok ? 1000 : 2500);
+    }
+    card.appendChild(fb);
+    card.appendChild(row);
+    var endb = el("button", "linkbtn", t("endNow")); endb.type = "button";
+    endb.addEventListener("click", function () {
+      if (S.cur.done) S.i++;
+      S.mode = "end"; renderEnd();
+    });
+    card.appendChild(endb);
+    function pick(ok, iso) {
+      S.cur = { done: true, ok: ok, pick: iso, text: iso === null ? null : "" };
+      if (ok) S.score += 1; else S.missed.push(d);
+      missMark(cfg.key, d.iso, ok); SFX.play(ok ? "ok" : "bad"); ACH.run(ok);
       renderQ();
     }
   }
@@ -2765,6 +2830,16 @@ var quizLm = makeQuiz(document.getElementById("quiz-lm"), {
     return a.indexOf(d.ar.toLowerCase()) < 0 && a.indexOf(d.en.toLowerCase()) < 0;
   }),
   prompt: function (card, d) { card.appendChild(el("p", "qtext", t("lmQ", { lm: lmName(d) }))); },
+  choices: function (d) {
+    var inf = INFO[d.iso], txt = ((inf.lmAr || "") + " " + (inf.lmEn || "")).toLowerCase();
+    function okc(x) { return x !== d && x.iso.indexOf("GB-") !== 0 && txt.indexOf(x.ar.toLowerCase()) < 0 && txt.indexOf(x.en.toLowerCase()) < 0; }
+    var out = shuffle(DATA.filter(function (x) { return okc(x) && x.c === d.c; })).slice(0, 3);
+    if (out.length < 3) {
+      var more = shuffle(DATA.filter(function (x) { return okc(x) && x.c !== d.c && out.indexOf(x) < 0; }));
+      out = out.concat(more.slice(0, 3 - out.length));
+    }
+    out.push(d); return shuffle(out);
+  },
   answerText: function (d) { return both(d.ar, d.en); },
   missLabel: function (d) { return lmName(d) + " — " + both(d.ar, d.en); }
 });
@@ -3776,7 +3851,7 @@ function applyLang() {
   quizMap.rerender();
   quizMapRev.rerender(); quizLm.rerender(); mapSw.draw();
   cmp.rerender(); nbq.rerender(); quizInfo.rerender();
-  daily.rerender();
+  daily.rerender(); FC.rerender();
   var cp = PANELS.filter(function (q) { return !document.getElementById('p-' + q).hidden; })[0];
   if (cp === 'home') renderHome(); if (cp === 'ach') renderAch();
 }
@@ -3799,7 +3874,7 @@ function applyTheme() {
 }
 /* ---------- Backup / restore ---------- */
 var BK = (function () {
-  var KEYS = /^(rec-|best-|miss-v1$|srs-v1$|streak-v1$|ach-v1$|daily-v1$|theme$|lang$|sfx$|vib$|lb-name$|lb-uid$|lb-mine$)/;
+  var KEYS = /^(rec-|best-|miss-v1$|srs-v1$|streak-v1$|ach-v1$|daily-v1$|theme$|lang$|sfx$|vib$|lb-name$|lb-uid$|lb-mine$|fc-v1$)/;
   function jget(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
   function put(k, v) { try { localStorage.setItem(k, typeof v === "string" ? v : JSON.stringify(v)); } catch (e) {} }
   function has(k) { try { return localStorage.getItem(k) !== null; } catch (e) { return false; } }
@@ -4064,6 +4139,7 @@ var ICON = {
   map: "M3 6.5l6-2.5 6 2.5 6-2.5v13.5l-6 2.5-6-2.5-6 2.5zM9 4v13.5M15 6.5V20", maprev: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9S14.6 18.4 12 21c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z",
   nb: "M4 5h7v7H4zM13 12h7v7h-7zM11 8.5h2.5V12M13 15.5h-2.5V12",
   cmp: "M12 4v16M7 20h10M5 7h14M5 7l-2.5 6a3 3 0 0 0 5 0zM19 7l-2.5 6a3 3 0 0 0 5 0z", info: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v5.5M12 7.6v.4", lm: "M3 20h18M5 20V10M19 20V10M9 20v-6h6v6M3 10l9-6 9 6",
+  fc: "M4 8l8-4 8 4-8 4zM4 12l8 4 8-4M4 16l8 4 8-4",
   bulb: "M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z",
   flame: "M12 3c1 3 4 4.5 4 9a4 4 0 0 1-8 0c0-1.6.6-2.6 1.4-3.6C10 9.6 11.4 8 12 3zM12 21a2.5 2.5 0 0 1-2.5-2.5c0-1.4 1.2-2 2.5-3.5 1.3 1.5 2.5 2.1 2.5 3.5A2.5 2.5 0 0 1 12 21z", medal: "M8 3h8l-2 6H10zM12 21a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM12 13.5l.9 1.8 2 .3-1.4 1.4.3 2-1.8-.9-1.8.9.3-2-1.4-1.4 2-.3z", search: "M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM21 21l-4.5-4.5M8.5 11h5",
   daily: "M4 8a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM8 3v4M16 3v4M4 11h16M12 13.2l1.1 2.2 2.4.3-1.8 1.7.5 2.4-2.2-1.2-2.2 1.2.5-2.4-1.8-1.7 2.4-.3z"
@@ -4087,6 +4163,118 @@ function goChallenge(p, sub) {
   showPanel(p);
   if (p === "map") mapSw.select(sub || 0);
 }
+/* ---------- Flashcards ---------- */
+var FC = (function () {
+  var root = document.getElementById("quiz-fc");
+  var st = { k: {}, f: 0 };
+  try { var raw = JSON.parse(localStorage.getItem("fc-v1")); if (raw && typeof raw === "object") { st.k = raw.k || {}; st.f = raw.f === 1 || raw.f === 2 ? raw.f : 0; } } catch (e) {}
+  function save() { try { localStorage.setItem("fc-v1", JSON.stringify(st)); } catch (e) {} }
+  var S = { g: "all", unk: false, deck: [], i: 0, flip: false, rs: false, built: false }, swiped = false;
+  function known() { var n = 0; DATA.forEach(function (d) { if (st.k[d.iso]) n++; }); return n; }
+  function build() {
+    S.deck = shuffle(DATA.filter(function (d) { return (S.g === "all" || d.c === S.g) && (!S.unk || !st.k[d.iso]); }));
+    S.i = 0; S.flip = false; S.built = true;
+  }
+  function move(dl) { var n = S.deck.length; if (!n) return; S.i = (S.i + dl + n) % n; S.flip = false; }
+  function front(c, d) {
+    if (st.f === 0) {
+      var q = el("div", "qflag"); q.appendChild(flagImg(d, "")); c.appendChild(q);
+      c.appendChild(el("p", "alt", t("fcQ0")));
+    } else if (st.f === 1) {
+      c.appendChild(el("div", "fcbig", nameOf(d)));
+      var a = el("p", "alt", altOf(d)); a.setAttribute("dir", "auto"); c.appendChild(a);
+    } else {
+      c.appendChild(el("div", "fcbig", lang === "ar" ? d.capShort : d.capEn));
+      var a2 = el("p", "alt", lang === "ar" ? d.capEn : d.capShort); a2.setAttribute("dir", "auto"); c.appendChild(a2);
+      c.appendChild(el("p", "alt", t("fcQ2")));
+    }
+    c.appendChild(el("p", "fchint", t("fcTap")));
+  }
+  function back(c, d) {
+    var qf = el("div", "qflag small"); qf.appendChild(flagImg(d, "")); c.appendChild(qf);
+    c.appendChild(el("div", "fcbig", nameOf(d)));
+    var a = el("p", "alt", altOf(d)); a.setAttribute("dir", "auto"); c.appendChild(a);
+    function line(k, v) { if (!v) return; var p = el("p", "fcrow"); p.appendChild(el("b", "", k + ":")); p.appendChild(document.createTextNode(v)); c.appendChild(p); }
+    line(t("lCap"), lang === "ar" ? d.capShort : d.capEn);
+    var inf = INFO[d.iso];
+    if (inf) line(t("lLandmark"), lang === "ar" ? inf.lmAr : inf.lmEn);
+    line(t("lLang"), lang === "ar" ? d.lang : trLang(d.lang));
+    line(t("lCur"), lang === "ar" ? d.cur : trCur(d.cur));
+    if (d.year) line(t("lYear"), String(d.year));
+  }
+  function know() {
+    var d = S.deck[S.i]; if (!d) return;
+    st.k[d.iso] = 1; save();
+    if (S.unk) { S.deck.splice(S.i, 1); if (S.i >= S.deck.length) S.i = 0; S.flip = false; } else move(1);
+    render(true);
+  }
+  function again() {
+    var d = S.deck[S.i]; if (!d) return;
+    delete st.k[d.iso]; save();
+    S.deck.push(S.deck.splice(S.i, 1)[0]); if (S.i >= S.deck.length) S.i = 0; S.flip = false;
+    render(true);
+  }
+  function render(anim) {
+    root.textContent = "";
+    var ctl = el("div", "fcctl");
+    ctl.appendChild(el("p", "setlbl", t("fcFront")));
+    ctl.appendChild(segmented([[0, t("fcF0")], [1, t("fcF1")], [2, t("fcF2")]], st.f, function (v) { st.f = v; save(); S.flip = false; render(); }, true));
+    ctl.appendChild(scrollChips([["all", t("all")], ["F", CONT.F[lang]], ["A", CONT.A[lang]], ["E", CONT.E[lang]], ["N", CONT.N[lang]], ["S", CONT.S[lang]], ["O", CONT.O[lang]]], S.g, function (v) { S.g = v; build(); render(); }));
+    var chr = el("div", "chips"); chr.style.justifyContent = "center";
+    var ub = el("button", "chip", t("fcUnk")); ub.type = "button"; ub.setAttribute("aria-pressed", S.unk ? "true" : "false");
+    ub.addEventListener("click", function () { S.unk = !S.unk; build(); render(); });
+    chr.appendChild(ub); ctl.appendChild(chr);
+    var pr = el("div", "fcprog");
+    pr.appendChild(el("span", "", S.deck.length ? (S.i + 1) + " / " + S.deck.length : ""));
+    pr.appendChild(el("span", "", t("fcProg", { k: known(), n: DATA.length })));
+    root.appendChild(pr);
+    var d = S.deck[S.i];
+    if (!d) {
+      var done = el("div", "qcard"); done.appendChild(el("p", "qtext", t("fcDone"))); root.appendChild(done);
+    } else {
+      var c = el("button", "fccard" + (S.flip ? " back" : "") + (anim ? " fcin" : "")); c.type = "button";
+      c.setAttribute("aria-label", t("fcTap"));
+      if (st.k[d.iso]) c.appendChild(el("span", "fcbadge", t("fcSaved")));
+      if (S.flip) back(c, d); else front(c, d);
+      var x0 = null;
+      c.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+      c.addEventListener("touchend", function (e) {
+        if (x0 === null) return;
+        var dx = e.changedTouches[0].clientX - x0; x0 = null;
+        if (Math.abs(dx) > 60) { swiped = true; setTimeout(function () { swiped = false; }, 400); move(dx < 0 ? 1 : -1); render(true); }
+      });
+      c.addEventListener("click", function () { if (swiped) { swiped = false; return; } S.flip = !S.flip; render(true); });
+      root.appendChild(c);
+      var m1 = el("div", "fcnav"), kb = el("button", "btn", t("fcKnow")), ab = el("button", "btn ghost", t("fcAgain"));
+      kb.type = "button"; ab.type = "button"; kb.addEventListener("click", know); ab.addEventListener("click", again);
+      m1.appendChild(kb); m1.appendChild(ab); root.appendChild(m1);
+      var m2 = el("div", "fcnav"), pb = el("button", "btn ghost", t("fcPrev")), nb = el("button", "btn ghost", t("fcNext"));
+      pb.type = "button"; nb.type = "button";
+      pb.addEventListener("click", function () { move(-1); render(true); }); nb.addEventListener("click", function () { move(1); render(true); });
+      m2.appendChild(pb); m2.appendChild(nb); root.appendChild(m2);
+    }
+    ctl.style.marginTop = "18px"; root.appendChild(ctl);
+    var rb = el("button", "linkbtn", S.rs ? t("fcSure") : t("fcReset")); rb.type = "button";
+    rb.addEventListener("click", function () {
+      if (!S.rs) { S.rs = true; render(); return; }
+      S.rs = false; st.k = {}; save(); build(); render();
+    });
+    root.appendChild(rb);
+  }
+  document.addEventListener("keydown", function (e) {
+    if (document.getElementById("p-fc").hidden) return;
+    var tg = e.target; if (tg && (tg.tagName === "INPUT" || tg.tagName === "SELECT" || tg.tagName === "TEXTAREA")) return;
+    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+    var nx = lang === "ar" ? e.key === "ArrowLeft" : e.key === "ArrowRight";
+    move(nx ? 1 : -1); render(true); e.preventDefault();
+  });
+  build();
+  return {
+    onShow: function () { S.rs = false; build(); render(); },
+    rerender: function () { if (S.built) render(); },
+    known: known
+  };
+})();
 function renderHome() {
   var box = document.getElementById("home"); box.textContent = "";
   var dd = null; try { dd = JSON.parse(localStorage.getItem("daily-v1")); } catch (e) {}
@@ -4103,18 +4291,19 @@ function renderHome() {
   box.appendChild(el("p", "hlabel", t("hWelcome")));
   var g = el("div", "hcards");
   [["flags", "tabFlags", "hdFlags", ["flags"], "flags", 0], ["caps", "tabCaps", "hdCaps", ["caps"], "caps", 0], ["map", "tabMap", "hdMap", ["map"], "map", 0],
-   ["maprev", "tabMapRev", "hdMapRev", ["maprev"], "map", 1], ["cmp", "tabCmpT", "hdCmp", ["cmp"], "cmp", 0], ["nb", "tabNb", "hdNb", ["cmp-nb"], "nb", 0], ["lm", "tabLm", "hdLm", ["lm"], "lm", 0], ["info", "tabInfo", "hdInfo", ["info-lang", "info-cur", "info-year", "info-from"], "info", 0]].forEach(function (c) {
+   ["maprev", "tabMapRev", "hdMapRev", ["maprev"], "map", 1], ["cmp", "tabCmpT", "hdCmp", ["cmp"], "cmp", 0], ["nb", "tabNb", "hdNb", ["cmp-nb"], "nb", 0], ["lm", "tabLm", "hdLm", ["lm"], "lm", 0], ["info", "tabInfo", "hdInfo", ["info-lang", "info-cur", "info-year", "info-from"], "info", 0], ["fc", "tabFc", "hdFc", [], "fc", 0]].forEach(function (c) {
     var b = el("button", "hcard"); b.type = "button";
     var hi = el("div", "hi"); hi.appendChild(svgIcon(c[0])); b.appendChild(hi);
     b.appendChild(el("b", "", t(c[1]))); b.appendChild(el("div", "hd", t(c[2])));
-    var bp = bestPct(c[3]); b.appendChild(el("div", "hb", bp >= 0 ? t("hBest", { p: bp }) : t("hNone")));
+    var bp = bestPct(c[3]);
+    b.appendChild(el("div", "hb", c[0] === "fc" ? t("fcProg", { k: FC.known(), n: DATA.length }) : bp >= 0 ? t("hBest", { p: bp }) : t("hNone")));
     b.addEventListener("click", function () { goChallenge(c[4], c[5]); });
     g.appendChild(b);
   });
   box.appendChild(g);
 }
 function renderAch() { var b = document.getElementById("achbox"); b.textContent = ""; b.appendChild(ACH.render()); }
-["flags", "caps", "cmp", "nb", "info", "lm", "map"].forEach(function (p) {
+["flags", "caps", "cmp", "nb", "info", "lm", "fc", "map"].forEach(function (p) {
   var bar = el("div", "backbar"), bb = el("button", "backbtn"); bb.type = "button"; bb.setAttribute("data-i18n", "backHome");
   bb.addEventListener("click", function () { showPanel("home"); }); bar.appendChild(bb);
   var sec = document.getElementById("p-" + p); sec.insertBefore(bar, sec.firstChild);

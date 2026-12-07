@@ -1,4 +1,4 @@
-var CACHE = "geo-expert-v41";
+var CACHE = "geo-expert-v42";
 var FLAGS = "geo-flags-v1";
 var MAPS = "geo-map-v1";
 var SHELL = ["./", "index.html", "manifest.webmanifest"];
