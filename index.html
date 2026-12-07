@@ -1046,6 +1046,7 @@ function canon(s) {
     .replace(/[̀-ًͯ-ٰٟـ]/g, "")
     .replace(/ة/g, "ه").replace(/ى/g, "ي").replace(/ئ/g, "ي").replace(/ؤ/g, "و");
   s = s.replace(/[^a-z0-9ء-ي\s]/g, " ");
+  s = s.replace(/(^|\s)saint(?=\s|$)/g, "$1st");
   return s.replace(/(^|\s)ال/g, "$1").replace(/\s+/g, "");
 }
 function lev(a, b) {
@@ -1188,7 +1189,8 @@ var ALIAS_K = {
   PS: ["القدس الشريف", "al quds", "al-quds"], US: ["washington", "واشنطن", "washington dc"], IN: ["delhi", "دلهي"], MM: ["nay pyi taw", "ناي بي داو"],
   LK: ["kotte", "sri jayawardenepura", "كوتي", "سري جاياواردنابورا"], UA: ["kiev", "كيف"], CH: ["berne"], MX: ["mexico", "مكسيكو"],
   PA: ["panama", "بنما"], GT: ["guatemala", "غواتيمالا"], ZA: ["cape town", "كيب تاون"], KI: ["tarawa", "تاراوا"], VA: ["vatican", "فاتيكان"],
-  MY: ["كوالا لمبور"], KZ: ["استانا"], SV: ["سان سلفادور"]
+  MY: ["كوالا لمبور"], KZ: ["استانا"], SV: ["سان سلفادور"],
+  GD: ["st george", "saint george"], AG: ["st john", "saint john"]
 };
 
 /* ---------- Data ---------- */
@@ -1252,6 +1254,7 @@ function judge(text, d, kind) {
   var near = false;
   cands(d, kind).forEach(function (s) {
     var cc = canon(s), tol = cc.length >= 9 ? 2 : cc.length >= 5 ? 1 : 0;
+    if (/^(st\.?|saint)\s/i.test(s) && !/^st/.test(c)) return;
     if (tol && lev(c, cc) <= tol) near = true;
   });
   return { ok: near, near: near };
