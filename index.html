@@ -1577,7 +1577,7 @@ var ACH = (function () {
       LIST.push(["sd" + n + "-" + k[0], "🎯", "سلسلة " + n + " في " + k[2], "أجب عن " + n + " دولة متتالية في الموت المفاجئ (" + k[2] + ")", n + "-streak in " + k[3], "Answer " + n + " countries in a row in sudden death (" + k[3] + ")"]);
       GROUP["sd" + n + "-" + k[0]] = k[0];
     });
-    [25, 40].forEach(function (n) {
+    [12, 18].forEach(function (n) {
       LIST.push(["ta" + n + "-" + k[0], "⏳", n + " في الدقيقة — " + k[2], "أجب عن " + n + " سؤالاً صحيحاً خلال دقيقة في «ضد الساعة» (" + k[2] + ")", n + " in a minute — " + k[3], "Get " + n + " correct answers in one minute in time attack (" + k[3] + ")"]);
       GROUP["ta" + n + "-" + k[0]] = k[0];
     });
@@ -1653,7 +1653,7 @@ var ACH = (function () {
       [25, 50, 100].forEach(function (n) { if (e.score >= n) unlock("sd" + n + "-" + e.key); });
       if (e.g === "all" && e.full) unlock("surv-" + e.key);
     } else if (e.rt === "ta") {
-      [25, 40].forEach(function (n) { if (e.score >= n) unlock("ta" + n + "-" + e.key); });
+      [12, 18].forEach(function (n) { if (e.score >= n) unlock("ta" + n + "-" + e.key); });
     }
   }
   function run(ok) { if (ok) { runN++; if (runN >= 10) unlock("run10"); } else runN = 0; }
